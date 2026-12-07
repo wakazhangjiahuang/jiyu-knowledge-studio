@@ -1,0 +1,105 @@
+{
+  "name": "jiyu-knowledge-studio",
+  "version": "8.0.0",
+  "repo_url": "https://github.com/wakazhangjiahuang/jiyu-knowledge-studio",
+  "pages_url": "https://wakazhangjiahuang.github.io/jiyu-knowledge-studio/",
+  "raw_base": "https://raw.githubusercontent.com/wakazhangjiahuang/jiyu-knowledge-studio/main",
+  "asset_count": 19,
+  "assets": [
+    {
+      "path": ".github/workflows/pages.yml",
+      "sha256": "875f34ae4481f3236df528930a8968ca0ce9e2b19a665061d2faf23987f5684f",
+      "raw_url": "https://raw.githubusercontent.com/wakazhangjiahuang/jiyu-knowledge-studio/main/.github/workflows/pages.yml"
+    },
+    {
+      "path": "DEPLOY_GUIDE.md",
+      "sha256": "9bb96ed50daaba43aa6f80d896a26cf308fea3f4a379ba18770f2e5a931e3180",
+      "raw_url": "https://raw.githubusercontent.com/wakazhangjiahuang/jiyu-knowledge-studio/main/DEPLOY_GUIDE.md"
+    },
+    {
+      "path": "README.md",
+      "sha256": "0c9a2325fdc475415d1f2e471cb09b4fdfe76928bcc9cdff0f6e61b2d5e7a255",
+      "raw_url": "https://raw.githubusercontent.com/wakazhangjiahuang/jiyu-knowledge-studio/main/README.md"
+    },
+    {
+      "path": "corpus_evals/eval_runner.py",
+      "sha256": "0cf55b2bd0c0f64a9406bfc361c915a8276d5030be9b893db8e66bad6466c859",
+      "raw_url": "https://raw.githubusercontent.com/wakazhangjiahuang/jiyu-knowledge-studio/main/corpus_evals/eval_runner.py"
+    },
+    {
+      "path": "corpus_evals/ss27_ir_gold.json",
+      "sha256": "c246b7d5a1035fe5bb96b4b8c3de7f42dcd7a137649250e1a4b3a7af1ec99e62",
+      "raw_url": "https://raw.githubusercontent.com/wakazhangjiahuang/jiyu-knowledge-studio/main/corpus_evals/ss27_ir_gold.json"
+    },
+    {
+      "path": "corpus_evals/ss27_spoken_gold.json",
+      "sha256": "caae5c66111aec28d68c026e0556cae403f27a1ba048843c0a09ff04d9353022",
+      "raw_url": "https://raw.githubusercontent.com/wakazhangjiahuang/jiyu-knowledge-studio/main/corpus_evals/ss27_spoken_gold.json"
+    },
+    {
+      "path": "docs/index.html",
+      "sha256": "eac88fbe15df4a1a2a31ca1d0c6ce6c0457639628cb59b9ec6a85c61d4619156",
+      "raw_url": "https://raw.githubusercontent.com/wakazhangjiahuang/jiyu-knowledge-studio/main/docs/index.html"
+    },
+    {
+      "path": "kernel/01_intake_cleaning.md",
+      "sha256": "f8674f025a0d0968a75f9fd250721b4e0bc9753c6c70d5c60aed29797b11d1d8",
+      "raw_url": "https://raw.githubusercontent.com/wakazhangjiahuang/jiyu-knowledge-studio/main/kernel/01_intake_cleaning.md"
+    },
+    {
+      "path": "kernel/02_knowledge_ir_l1l2l3.md",
+      "sha256": "7b3e39dc2d0ccd07962ea5fa2c9703c9ac573ce46f197f478d1b4c960cb52196",
+      "raw_url": "https://raw.githubusercontent.com/wakazhangjiahuang/jiyu-knowledge-studio/main/kernel/02_knowledge_ir_l1l2l3.md"
+    },
+    {
+      "path": "kernel/03_spoken_10fields_funnel_wave.md",
+      "sha256": "5368f3d6701de084123969067405d1f46d65944d4e176a0ad3bb8d3dbb8283b3",
+      "raw_url": "https://raw.githubusercontent.com/wakazhangjiahuang/jiyu-knowledge-studio/main/kernel/03_spoken_10fields_funnel_wave.md"
+    },
+    {
+      "path": "kernel/04_qa_dual_gate.md",
+      "sha256": "c3db4d6adbf3e218a97c5e00979fd0afa4550efcbc3df2d017c5d62308b26871",
+      "raw_url": "https://raw.githubusercontent.com/wakazhangjiahuang/jiyu-knowledge-studio/main/kernel/04_qa_dual_gate.md"
+    },
+    {
+      "path": "schemas/knowledge_ir.schema.json",
+      "sha256": "af8e8a9e08a991fa7293b723b654f9ca5503a9f4171c906342397b3a41491d74",
+      "raw_url": "https://raw.githubusercontent.com/wakazhangjiahuang/jiyu-knowledge-studio/main/schemas/knowledge_ir.schema.json"
+    },
+    {
+      "path": "schemas/source_ledger.schema.json",
+      "sha256": "21fe0ca87c328478bf6d1ddffa4bb2bb87c6380e61a2be54cd102a7d9f0b3262",
+      "raw_url": "https://raw.githubusercontent.com/wakazhangjiahuang/jiyu-knowledge-studio/main/schemas/source_ledger.schema.json"
+    },
+    {
+      "path": "schemas/spoken_10fields.schema.json",
+      "sha256": "3f9d530d2d0cfef176b2daa8db7493ba87c57784c1ecad823adba0859a3343db",
+      "raw_url": "https://raw.githubusercontent.com/wakazhangjiahuang/jiyu-knowledge-studio/main/schemas/spoken_10fields.schema.json"
+    },
+    {
+      "path": "scripts/build_jiyu_v8_html.py",
+      "sha256": "77bd79ffcd0cde0c2e402f0925947f9ab36f1ef2ed1a5321d7d3a9f6d93d2801",
+      "raw_url": "https://raw.githubusercontent.com/wakazhangjiahuang/jiyu-knowledge-studio/main/scripts/build_jiyu_v8_html.py"
+    },
+    {
+      "path": "scripts/check_public_bytes.py",
+      "sha256": "6af482ba7193d7633ab0ba98f1daca8140ba6af33e7d9883d6510fa5fe824a1f",
+      "raw_url": "https://raw.githubusercontent.com/wakazhangjiahuang/jiyu-knowledge-studio/main/scripts/check_public_bytes.py"
+    },
+    {
+      "path": "scripts/check_spoken_binding.py",
+      "sha256": "4ca829069e7f76c801adc7bc16517f659f1a983fbaf10b566b37b372f4a5a203",
+      "raw_url": "https://raw.githubusercontent.com/wakazhangjiahuang/jiyu-knowledge-studio/main/scripts/check_spoken_binding.py"
+    },
+    {
+      "path": "scripts/qa_coverage.py",
+      "sha256": "47bbf687d9d0caba4924b49b9e733f802807953bb67651358b614ed8b204096c",
+      "raw_url": "https://raw.githubusercontent.com/wakazhangjiahuang/jiyu-knowledge-studio/main/scripts/qa_coverage.py"
+    },
+    {
+      "path": "templates/jiyu_v8_workbench.html",
+      "sha256": "eac88fbe15df4a1a2a31ca1d0c6ce6c0457639628cb59b9ec6a85c61d4619156",
+      "raw_url": "https://raw.githubusercontent.com/wakazhangjiahuang/jiyu-knowledge-studio/main/templates/jiyu_v8_workbench.html"
+    }
+  ]
+}

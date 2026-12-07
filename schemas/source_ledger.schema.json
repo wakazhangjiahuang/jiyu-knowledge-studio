@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Jiyu Source Ledger",
+  "type": "object",
+  "required": [
+    "project_id",
+    "sources"
+  ],
+  "properties": {
+    "project_id": {
+      "type": "string"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "source_id",
+          "mode",
+          "title",
+          "status",
+          "shareable"
+        ],
+        "properties": {
+          "source_id": {
+            "type": "string"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "A",
+              "B",
+              "C"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "FULL",
+              "PARTIAL",
+              "BLOCKED"
+            ]
+          },
+          "shareable": {
+            "type": "boolean"
+          },
+          "checked_at": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
