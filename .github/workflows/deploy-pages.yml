@@ -1,0 +1,34 @@
+name: Verify and publish Jiyu V8
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: jiyu-v8-pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check V8 regression and the real handoff fixture
+        run: |
+          python3 corpus_evals/eval_runner.py
+          python3 scripts/workbench_handoff.py archives/sp01/workbench-request.json --output /tmp/sp01-skill-result.json
+          cmp archives/sp01/skill-result.json /tmp/sp01-skill-result.json
+          python3 scripts/read_kb.py archives/asset-index.json > /dev/null
+      - name: Build both projections and public archives
+        run: node scripts/build-registry.mjs
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - uses: actions/deploy-pages@v4
+        id: deploy

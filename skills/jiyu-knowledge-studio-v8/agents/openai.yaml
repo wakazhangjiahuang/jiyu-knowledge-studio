@@ -1,0 +1,4 @@
+interface:
+  display_name: "技域知识内容整理工作台"
+  short_description: "单源双投影：交付技域 V8 多画幅演示 HTML 与客户级口播十字段图板"
+  default_prompt: "使用 $jiyu-knowledge-studio-v8，深读本轮一手原件，过覆盖率硬门后同源交付技域 V8 HTML（含 10 赛道换装与四画幅）和口播十字段演示图板。"

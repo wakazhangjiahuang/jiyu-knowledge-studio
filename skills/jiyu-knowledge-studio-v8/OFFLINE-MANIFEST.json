@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "assets": {
+    "SKILL.md": "8a7586f9de52824543eaa5f25815dab1c329e74980601e66c6aaabe646e38ee7",
+    "START_PROMPT.txt": "ea004a8e40a9f3f3e01bf9434adb28f404c2378b1b3c5666d62401b04e6a3481",
+    "agents/openai.yaml": "640a20b291a107a23529942419b03a29efb1bba3b3642b644a1851d3e9dc048a",
+    "archives/asset-index.json": "881282e44b48e3c162dc54a639534ff3da77179b4edd94beb6a92072bf62e1aa",
+    "corpus_evals/eval_runner.py": "0cf55b2bd0c0f64a9406bfc361c915a8276d5030be9b893db8e66bad6466c859",
+    "corpus_evals/ss27_ir_gold.json": "c246b7d5a1035fe5bb96b4b8c3de7f42dcd7a137649250e1a4b3a7af1ec99e62",
+    "corpus_evals/ss27_spoken_gold.json": "caae5c66111aec28d68c026e0556cae403f27a1ba048843c0a09ff04d9353022",
+    "references/01_intake_cleaning.md": "f8674f025a0d0968a75f9fd250721b4e0bc9753c6c70d5c60aed29797b11d1d8",
+    "references/02_knowledge_ir_l1l2l3.md": "7b3e39dc2d0ccd07962ea5fa2c9703c9ac573ce46f197f478d1b4c960cb52196",
+    "references/03_spoken_10fields_funnel_wave.md": "5368f3d6701de084123969067405d1f46d65944d4e176a0ad3bb8d3dbb8283b3",
+    "references/04_qa_dual_gate.md": "c3db4d6adbf3e218a97c5e00979fd0afa4550efcbc3df2d017c5d62308b26871",
+    "schemas/knowledge_ir.schema.json": "af8e8a9e08a991fa7293b723b654f9ca5503a9f4171c906342397b3a41491d74",
+    "schemas/source_ledger.schema.json": "21fe0ca87c328478bf6d1ddffa4bb2bb87c6380e61a2be54cd102a7d9f0b3262",
+    "schemas/spoken_10fields.schema.json": "3f9d530d2d0cfef176b2daa8db7493ba87c57784c1ecad823adba0859a3343db",
+    "scripts/build_jiyu_v8_html.py": "605c173493f0ee643394491d1bd2bb29da7023ea4f0be94e413cd146e9d34049",
+    "scripts/check_public_bytes.py": "6af482ba7193d7633ab0ba98f1daca8140ba6af33e7d9883d6510fa5fe824a1f",
+    "scripts/check_spoken_binding.py": "4ca829069e7f76c801adc7bc16517f659f1a983fbaf10b566b37b372f4a5a203",
+    "scripts/qa_coverage.py": "4b170680e9ffdc0e1a3b873e1428a7aee7b121205755ab91dadc3e073a0c7716",
+    "scripts/read_kb.py": "4b5f4d6f07eef34a1f17020c838a234cf98d217b1261105ed4e9931f36b45c7b",
+    "scripts/workbench_handoff.py": "9e2917adc1c340d4ff9b033d95a130b9a1b07563cbd33f80e4120ae7d67ef2fe",
+    "templates/jiyu_v8_workbench.html": "d6a6f70c07e5d1513089abad89fd72f80629cc6c1d43ad5987b4c62b89057836"
+  }
+}

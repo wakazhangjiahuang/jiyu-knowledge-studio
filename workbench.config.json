@@ -1,0 +1,10 @@
+{
+  "name": "技域干货分享 · V8",
+  "repo": "wakazhangjiahuang/jiyu-knowledge-studio",
+  "pagesUrl": "https://wakazhangjiahuang.github.io/jiyu-knowledge-studio/",
+  "workbenchPath": "workbench/",
+  "archivePath": "workbench/library.html",
+  "archiveManifest": "registries/index.json",
+  "contentModel": "knowledge.json",
+  "design": "V8 uploaded master and Jiyu knowledge archive theme"
+}

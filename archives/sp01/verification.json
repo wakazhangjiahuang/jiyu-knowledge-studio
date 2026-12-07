@@ -1,0 +1,44 @@
+{
+  "asset_id": "sp01",
+  "test_scope": "Software integration of archived V8 fixtures",
+  "renderer": "browser 10-field editor and board",
+  "chain": [
+    "archive search and direct link",
+    "edit f10",
+    "verify board rendering and Markdown",
+    "export browser request",
+    "verify with bundled Skill command",
+    "import result and match literal text",
+    "persist on reload"
+  ],
+  "tested_modes": [
+    "desktop",
+    "tablet",
+    "phone 9:16 vertical pipeline",
+    "A4",
+    "standalone offline HTML"
+  ],
+  "hashes": {
+    "workbench-request.json": "6d499480ee0ba0d50d5b2c30b1320c911852fe1f307eee6443d7734f7e767b2c",
+    "skill-result.json": "40a1a09627ba2023ccccab0a3c028f1dbe8c51f2c10c180225ac8c19a2557c64",
+    "sp01-edited.md": "4297807216ad88d299ad7d64ec54ae0521f8370ea488543bd6c13728a415d4a7"
+  },
+  "mcp": {
+    "transport": "stdio",
+    "protocol": "2025-11-25",
+    "tool_names": [
+      "search_assets",
+      "get_asset",
+      "validate_spoken_handoff"
+    ],
+    "sdk_client": true,
+    "invalid_binding_rejected": true
+  },
+  "semantic_review": "PENDING",
+  "source_originals": "NOT_PROVIDED",
+  "legacy_ir_l2_ratio": 0.166667,
+  "notes": [
+    "Only provided IR units were counted in deterministic coverage.",
+    "Original discrepancy of six vs eight color counts remains unresolved."
+  ]
+}

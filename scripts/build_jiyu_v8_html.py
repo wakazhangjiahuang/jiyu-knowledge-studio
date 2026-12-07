@@ -6,7 +6,7 @@ from pathlib import Path
 def build(template_html: str, data_json: str, out_html: str):
     tpl = Path(template_html).read_text(encoding="utf-8")
     payload = json.loads(Path(data_json).read_text(encoding="utf-8"))
-    serialized = json.dumps(payload, ensure_ascii=False).replace("</script>", "<\\/script>")
+    serialized = json.dumps(payload, ensure_ascii=False).replace("<", "\\u003c")
     out = re.sub(
         r'<script id="appData" type="application/json">.*?</script>',
         lambda _: f'<script id="appData" type="application/json">{serialized}</script>',

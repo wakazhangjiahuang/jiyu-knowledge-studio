@@ -15,3 +15,9 @@ git push -u origin main
    `https://wakazhangjiahuang.github.io/jiyu-knowledge-studio/`
 5. 核验 GPT Skill 与 Gemini Skill 连接的知识库索引链接可直读：
    `https://raw.githubusercontent.com/wakazhangjiahuang/jiyu-knowledge-studio/main/KB-MANIFEST.json`
+
+## 已有仓库的增量维护
+
+项目的 Pages 来源已设为 GitHub Actions。提交至 `main` 后，自动校验并由 `.github/workflows/deploy-pages.yml` 发布。修改规则、档案、模板或源数据时，先执行 `python3 scripts/build_v8_site.py --refresh`，再执行 `node scripts/build-registry.mjs`。保留 `sp01`、`KU-REF-*` 等历史标识，五份原始交付文件见知识档案。
+
+MCP 的本机接入见 [mcp/README.md](mcp/README.md)。V8 Skill 的已连接版和处理 `sp01` 的真实往返分别从维护说明及样例档案进入。
