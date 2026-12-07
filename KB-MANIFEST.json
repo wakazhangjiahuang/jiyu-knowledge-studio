@@ -8,7 +8,7 @@
   "assets": [
     {
       "path": ".github/workflows/deploy-pages.yml",
-      "sha256": "2971190727641ee10763ef00a352f0f1b0f5323387fa0475ba37de409a0db6c6",
+      "sha256": "6e43e2dfc1fe199a062f9013d784e98b5df961aeb3bbb14de4735fd8a06464b9",
       "raw_url": "https://raw.githubusercontent.com/wakazhangjiahuang/jiyu-knowledge-studio/main/.github/workflows/deploy-pages.yml"
     },
     {

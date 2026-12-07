@@ -4,6 +4,7 @@ on:
     branches: [main]
   workflow_dispatch:
 permissions:
+  actions: read
   contents: read
   pages: write
   id-token: write
@@ -30,5 +31,18 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+      - name: Wait for the uploaded Pages artifact to become visible
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          endpoint="repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=github-pages"
+          for attempt in {1..9}; do
+            if [ "$(gh api "$endpoint" --jq 'any(.artifacts[]; .expired == false)')" = true ]; then
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "Pages artifact was not visible after 45 seconds" >&2
+          exit 1
       - uses: actions/deploy-pages@v4
         id: deploy
