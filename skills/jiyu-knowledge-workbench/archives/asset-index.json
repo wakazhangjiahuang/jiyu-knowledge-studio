@@ -1,0 +1,43 @@
+{
+  "version": "10.0.1",
+  "assets": [
+    {
+      "id": "JIYU-V10",
+      "title": "技域知识内容整理系统 V10.0.1",
+      "status": "active",
+      "archive": "docs/index.html",
+      "source_id": "V10-ENGINEERING-BASELINE",
+      "workbench": "https://wakazhangjiahuang.github.io/jiyu-knowledge-studio/"
+    },
+    {
+      "id": "V10-SKILL",
+      "title": "技域知识内容整理工作台 GPT Skill V10.0.1",
+      "status": "active",
+      "archive": "skills/jiyu-knowledge-workbench/",
+      "source_id": "V10-SKILL-PACKAGE"
+    },
+    {
+      "id": "V10-PLUGIN",
+      "title": "技域知识内容整理工作台 ChatGPT 私有插件 V10.0.1",
+      "status": "active",
+      "archive": "",
+      "source_id": "V10-PLUGIN-PACKAGE"
+    },
+    {
+      "id": "V10-GUIDE",
+      "title": "技域知识内容整理系统 V10.0 工程指导书（已转为 kernel 规则内核）",
+      "status": "active",
+      "archive": "kernel/00_v10_engineering_baseline.md",
+      "source_id": "V10-ENGINEERING-GUIDE"
+    },
+    {
+      "id": "sp01",
+      "title": "SS27 历史样例（V8 legacy）",
+      "status": "legacy",
+      "archive": "archives/sp01/",
+      "source_id": "SS27-LEGACY",
+      "source_status": "BLOCKED",
+      "warning": "原始资料缺失、L2 比例 16.7%、独立盲审待完成；不可作为 V10 金标。"
+    }
+  ]
+}

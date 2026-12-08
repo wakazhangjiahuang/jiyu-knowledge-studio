@@ -1,10 +1,23 @@
 {
-  "name": "技域干货分享 · V8",
-  "repo": "wakazhangjiahuang/jiyu-knowledge-studio",
-  "pagesUrl": "https://wakazhangjiahuang.github.io/jiyu-knowledge-studio/",
-  "workbenchPath": "workbench/",
-  "archivePath": "workbench/library.html",
-  "archiveManifest": "registries/index.json",
-  "contentModel": "knowledge.json",
-  "design": "V8 uploaded master and Jiyu knowledge archive theme"
+  "name": "技域知识内容整理系统",
+  "version": "10.0.1",
+  "baseline": "V10.0",
+  "workbenchUrl": "https://wakazhangjiahuang.github.io/jiyu-knowledge-studio/",
+  "entry": "docs/index.html",
+  "legacyWorkbenchRedirect": "docs/workbench/index.html",
+  "activeDirectories": [
+    "kernel",
+    "schemas",
+    "templates",
+    "scripts",
+    "corpus_evals"
+  ],
+  "gates": [
+    "Gate 1",
+    "Gate 2",
+    "Gate 3",
+    "Gate 4"
+  ],
+  "skillId": "jiyu-knowledge-workbench",
+  "pluginId": "jiyu-knowledge-workbench-v10"
 }

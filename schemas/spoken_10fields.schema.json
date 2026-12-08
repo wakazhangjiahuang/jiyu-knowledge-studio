@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Jiyu Spoken 10-Field Card",
+  "title": "Jiyu V10 Spoken 10-Field Card",
   "type": "object",
   "required": [
     "id",
@@ -12,18 +12,30 @@
   ],
   "properties": {
     "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tab": {
+      "type": "string"
+    },
+    "badge": {
       "type": "string"
     },
     "title": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1
     },
     "typeTag": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1
     },
     "funnelTier": {
       "type": "integer",
       "minimum": 0,
       "maximum": 3
+    },
+    "funnelReason": {
+      "type": "string"
     },
     "wavePoint": {
       "type": "string",
@@ -31,8 +43,18 @@
         "A",
         "B1",
         "A2",
-        "B2"
+        "B2",
+        "S"
       ]
+    },
+    "waveLabel": {
+      "type": "string"
+    },
+    "callout": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string"
     },
     "fields": {
       "type": "array",
@@ -49,7 +71,8 @@
         ],
         "properties": {
           "key": {
-            "type": "string"
+            "type": "string",
+            "pattern": "^f(0[1-9]|10)$"
           },
           "group": {
             "type": "string",
@@ -60,17 +83,65 @@
             ]
           },
           "label": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1
           },
           "ref": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1
           },
           "text": {
             "type": "string",
             "minLength": 1
           }
+        },
+        "additionalProperties": false
+      }
+    },
+    "funnelTiers": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "sub"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "sub": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "waveLabels": {
+      "type": "object",
+      "properties": {
+        "A": {
+          "type": "string"
+        },
+        "B1": {
+          "type": "string"
+        },
+        "A2": {
+          "type": "string"
+        },
+        "B2": {
+          "type": "string"
+        },
+        "S": {
+          "type": "string"
         }
       }
     }
-  }
+  },
+  "additionalProperties": true
 }

@@ -1,0 +1,13 @@
+{
+  "project_id": "jiyu-v10-ui-demo",
+  "sources": [
+    {
+      "source_id": "SRC-V10-DEMO-001",
+      "mode": "C",
+      "title": "AI 代码口播工作流演示素材",
+      "status": "BLOCKED",
+      "shareable": false,
+      "notes": "V10 发布包没有附完整原始字幕/逐字稿与可核验的官方参数证据；仅用于 UI 与图表交互演示。"
+    }
+  ]
+}

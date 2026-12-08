@@ -1,0 +1,1780 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>技域｜知识内容整理工作台 V10.0</title>
+<style>
+/* === LOCKED 技域 OUTER SHELL === */
+:root{
+  --ui-paper:#f5f5f0;
+  --ui-ink:#161817;
+  --ui-muted:#6d736f;
+  --ui-line:#e2e3de;
+  --ui-font:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+  --ui-mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--ui-paper);color:var(--ui-ink);font-family:var(--ui-font);-webkit-font-smoothing:antialiased;line-height:1.6}
+button,select{font-family:inherit;cursor:pointer}
+
+.topbar{
+  position:sticky;top:0;z-index:60;
+  min-height:60px;padding:6px 22px;
+  background:rgba(255,255,255,.96);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--ui-line);
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
+}
+.brand-svg{display:block;height:34px;width:auto;flex-shrink:0}
+.nav{display:flex;align-items:center;gap:3px;overflow-x:auto}
+.nav button{
+  border:none;background:transparent;color:var(--ui-muted);
+  padding:6px 11px;border-radius:6px;font-size:13px;font-weight:500;white-space:nowrap;
+}
+.nav button .n{font-size:11px;margin-right:4px;font-family:var(--ui-mono);color:var(--ui-muted)}
+.nav button:hover{background:#efefea;color:var(--ui-ink)}
+.nav button.active{background:var(--ui-ink);color:#fff;font-weight:600}
+.nav button.active .n{color:#f2a699}
+
+.top-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.vp-group{display:inline-flex;background:#efefea;padding:3px;border-radius:7px;border:1px solid var(--ui-line)}
+.vp-group button{
+  border:none;background:transparent;color:var(--ui-muted);
+  padding:4px 9px;border-radius:5px;font-size:12px;font-weight:600;
+}
+.vp-group button.active{background:#fff;color:var(--ui-ink);box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.style-select{
+  border:1px solid #cfd2cb;background:#fff;color:var(--ui-ink);
+  padding:5px 9px;border-radius:6px;font-size:12px;font-weight:600;max-width:200px;
+}
+
+/* === VIEWPORT FRAMES === */
+.stage-outer{padding:22px 20px 56px;display:flex;justify-content:center;align-items:flex-start}
+#stageRoot{
+  width:100%;max-width:1180px;
+  transition:width .22s ease,max-width .22s ease;
+  color:var(--s-ink);
+  position:relative;
+}
+#stageRoot[data-vp="pc"]{max-width:1180px}
+#stageRoot[data-vp="tablet"]{
+  width:820px;max-width:100%;padding:16px;
+  background:#e9e9e3;border-radius:18px;box-shadow:0 14px 36px rgba(0,0,0,.08);
+}
+#stageRoot[data-vp="phone"]{
+  width:390px;height:693px;max-width:100%;
+  padding:10px;background:#181a19;border-radius:30px;
+  box-shadow:0 22px 54px rgba(0,0,0,.22);
+  display:flex;flex-direction:column;
+}
+#stageRoot[data-vp="phone"] > .vp-scroll{
+  flex:1;overflow-y:auto;overflow-x:hidden;
+  border-radius:21px;background:var(--s-bg);
+}
+#stageRoot[data-vp="a4"]{
+  width:794px;min-height:1123px;max-width:100%;
+  padding:28px;background:#ffffff;border:1px solid #d7d8d2;
+  box-shadow:0 12px 36px rgba(0,0,0,.08);
+}
+
+/* === 01 ADAPTIVE POSTER COVER (3 Distinct Editorial Layouts across 10 Styles) === */
+.poster{
+  position:relative;overflow:hidden;
+  background:var(--s-bg);color:var(--s-ink);
+  border:1px solid var(--s-line);border-radius:10px;
+  min-height:600px;
+  display:flex;flex-direction:column;justify-content:space-between;
+  padding:32px 40px 28px;
+}
+.poster.layout-split .poster-bg-img{position:absolute;right:0;top:0;height:100%;width:60%;object-fit:cover;opacity:.92;pointer-events:none;z-index:0}
+.poster.layout-split.is-dark .poster-bg-img{opacity:.58;filter:contrast(1.08)}
+.poster.layout-split .poster-scrim{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,var(--s-bg) 0%,var(--s-bg) 40%,transparent 76%)}
+
+.poster.layout-band .poster-bg-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.48;pointer-events:none;z-index:0}
+.poster.layout-band .poster-scrim{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(120deg,var(--s-bg) 18%,transparent 92%)}
+.poster.layout-band::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:var(--s-accent);z-index:3}
+
+.poster.layout-atlas{padding:36px 42px 30px;border-left:8px solid var(--s-accent)}
+.poster.layout-atlas .poster-bg-img{position:absolute;right:28px;bottom:68px;width:44%;height:56%;object-fit:cover;border-radius:8px;border:1px solid var(--s-line);opacity:.94;z-index:1;box-shadow:0 14px 32px rgba(0,0,0,.18)}
+.poster.layout-atlas .poster-scrim{display:none}
+.poster.layout-atlas .poster-mid{max-width:52%}
+
+.poster-top,.poster-mid,.poster-foot{position:relative;z-index:2}
+.poster-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:14px;border-bottom:1.5px solid var(--s-ink);font-size:12px;font-weight:700;letter-spacing:.1em}
+.poster-top .track-tag{color:var(--s-accent)}
+.poster-mid{padding:28px 0 22px;max-width:600px}
+.poster-display{margin:0 0 16px;font-family:var(--s-head-font);font-size:52px;line-height:1.08;font-weight:800;letter-spacing:-1px;color:var(--s-ink)}
+.poster-display .accent-line{color:var(--s-accent);display:block;margin-top:4px}
+.poster-lead{margin:0 0 20px;font-size:15px;line-height:1.75;color:var(--s-ink2);max-width:480px}
+.poster-vtags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:22px}
+.poster-vtags span{font-size:12px;font-weight:700;padding:4px 10px;border-radius:4px;border:1px solid var(--s-line);background:var(--s-card);color:var(--s-ink)}
+.poster-vtags span i{color:var(--s-accent);font-style:normal;margin-right:4px}
+.poster-cta{display:flex;flex-wrap:wrap;gap:9px}
+.s-btn{border:1.5px solid var(--s-ink);background:var(--s-card);color:var(--s-ink);padding:8px 16px;border-radius:5px;font-size:13px;font-weight:700}
+.s-btn.primary{background:var(--s-accent);border-color:var(--s-accent);color:#fff}
+.poster-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;padding-top:14px;border-top:1.5px solid var(--s-ink);font-size:12.5px;color:var(--s-ink2)}
+.poster-foot blockquote{margin:0;font-weight:600;font-family:var(--s-head-font)}
+.poster-foot small{font-size:11px;color:var(--s-muted)}
+
+#stageRoot[data-vp="phone"] .poster{min-height:673px;border:none;border-radius:0;padding:22px 18px}
+#stageRoot[data-vp="phone"] .poster .poster-bg-img{position:absolute;inset:auto 0 0 0;width:100%;height:42%;border-radius:0;border:none;opacity:.65}
+#stageRoot[data-vp="phone"] .poster .poster-scrim{display:block;background:linear-gradient(180deg,var(--s-bg) 0%,var(--s-bg) 56%,transparent 92%)}
+#stageRoot[data-vp="phone"] .poster .poster-mid{max-width:100%}
+#stageRoot[data-vp="phone"] .poster-display{font-size:32px}
+#stageRoot[data-vp="phone"] .poster-lead{font-size:13px}
+#stageRoot[data-vp="phone"] .poster-foot{flex-direction:column;align-items:flex-start;gap:4px}
+#stageRoot[data-vp="a4"] .poster{min-height:1060px;padding:42px 38px}
+#stageRoot[data-vp="a4"] .poster .poster-bg-img{position:absolute;inset:auto 0 0 0;width:100%;height:46%;border-radius:0;border:none;opacity:.75}
+#stageRoot[data-vp="a4"] .poster .poster-scrim{display:block;background:linear-gradient(180deg,var(--s-bg) 0%,var(--s-bg) 50%,transparent 86%)}
+#stageRoot[data-vp="a4"] .poster .poster-mid{max-width:100%}
+
+/* === 02 Pipeline & 03 Subchains + COLLAPSIBLE INSPECTOR DRAWER === */
+.stage-shell{position:relative;display:flex;gap:0;align-items:stretch}
+.stage-card{flex:1;min-width:0;background:var(--s-card);border:1px solid var(--s-line);border-radius:10px;overflow:hidden}
+#stageRoot[data-vp="phone"] .stage-card{border:none;border-radius:0}
+.stage-canvas{padding:12px;background:var(--s-bg)}
+.stage-canvas svg{display:block;width:100%;height:auto;user-select:none}
+.stage-bar{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;
+  padding:10px 14px;background:var(--s-card);border-top:1px solid var(--s-line);
+}
+.stage-controls{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.ctrl{border:1px solid var(--s-line);background:var(--s-card);color:var(--s-ink);padding:5px 10px;border-radius:5px;font-size:12px;font-weight:600}
+.ctrl.primary{background:var(--s-accent);border-color:var(--s-accent);color:#fff}
+.ctrl.primary.playing{background:var(--s-accent2);border-color:var(--s-accent2)}
+.ctrl.active-toggle{border-color:var(--s-accent);color:var(--s-accent);background:var(--s-soft)}
+.stage-step-text{font-size:12.5px;color:var(--s-ink2);flex:1;min-width:160px}
+.stage-step-text b{color:var(--s-accent);margin-right:5px;font-family:var(--ui-mono)}
+.stage-progress{font-size:11.5px;font-family:var(--ui-mono);color:var(--s-muted)}
+
+/* Collapsible Side Drawer for Node / Subchain Details */
+.drawer{
+  width:340px;flex-shrink:0;margin-left:12px;
+  background:var(--s-card);border:1px solid var(--s-line);border-radius:10px;
+  padding:16px 18px;display:flex;flex-direction:column;gap:12px;
+  color:var(--s-ink);
+}
+.drawer.hidden{display:none}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:10px;border-bottom:1px solid var(--s-line)}
+.drawer-head b{font-size:14px;color:var(--s-ink)}
+.drawer-head .d-id{font-family:var(--ui-mono);font-size:11px;padding:2px 7px;border-radius:4px;background:var(--s-accent);color:#fff;font-weight:700}
+.drawer-close{border:1px solid var(--s-line);background:var(--s-soft);color:var(--s-ink);border-radius:4px;padding:2px 8px;font-size:12px}
+.drawer-sec{background:var(--s-soft);border:1px solid var(--s-line);border-radius:7px;padding:10px 12px}
+.drawer-sec small{display:block;font-size:11px;font-weight:700;color:var(--s-accent);margin-bottom:4px;letter-spacing:.04em}
+.drawer-sec p{margin:0;font-size:12.5px;line-height:1.6;color:var(--s-ink2)}
+.drawer-io{font-family:var(--ui-mono);font-size:11.5px;color:var(--s-ink);line-height:1.55}
+.drawer-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.drawer-link-btn{border:1px solid var(--s-line);background:var(--s-card);color:var(--s-ink);padding:3px 8px;border-radius:4px;font-size:11.5px;font-weight:600}
+.drawer-link-btn:hover{border-color:var(--s-accent);color:var(--s-accent)}
+
+#stageRoot[data-vp="phone"] .stage-shell,#stageRoot[data-vp="tablet"] .stage-shell,#stageRoot[data-vp="a4"] .stage-shell{flex-direction:column}
+#stageRoot[data-vp="phone"] .drawer,#stageRoot[data-vp="tablet"] .drawer,#stageRoot[data-vp="a4"] .drawer{width:100%;margin-left:0;margin-top:10px}
+
+@keyframes dashFlow{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}
+@keyframes activeRing{0%,100%{stroke-opacity:1;stroke-width:2.6}50%{stroke-opacity:.4;stroke-width:4.4}}
+.svg-node{cursor:pointer;transition:opacity .3s ease,filter .3s ease}
+.svg-edge{transition:opacity .3s ease}
+svg.is-playing .svg-node{opacity:.22;filter:grayscale(.65)}
+svg.is-playing .svg-node.is-visited{opacity:.6;filter:grayscale(.2)}
+svg.is-playing .svg-node.is-active{opacity:1;filter:none}
+svg.is-playing .svg-node.is-active .node-pulse{opacity:1;animation:activeRing 1.5s ease-in-out infinite}
+svg.is-playing .svg-edge{opacity:.16}
+svg.is-playing .svg-edge.is-visited{opacity:.44}
+svg.is-playing .svg-edge.is-active{opacity:1}
+svg.is-playing .svg-edge.is-active .edge-path{stroke-width:2.8;stroke-dasharray:7 5;animation:dashFlow .65s linear infinite}
+
+.stage-card.is-full{position:fixed;inset:0;z-index:120;border-radius:0;display:flex;flex-direction:column;justify-content:space-between;background:var(--s-bg)}
+.stage-card.is-full .stage-canvas{flex:1;display:flex;align-items:center;justify-content:center}
+.stage-card.is-full .stage-canvas svg{max-height:calc(100vh - 90px);width:auto;max-width:100%}
+
+.pill-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center;justify-content:space-between}
+#stageRoot[data-vp="phone"] .pill-tabs{padding:12px 12px 0;margin-bottom:8px}
+.pill-group{display:flex;flex-wrap:wrap;gap:6px}
+.pill-group button{border:1px solid var(--s-line);background:var(--s-card);color:var(--s-ink2);padding:5px 11px;border-radius:999px;font-size:12px;font-weight:600}
+.pill-group button.active{background:var(--s-accent);border-color:var(--s-accent);color:#fff}
+
+.clean-table-wrap{margin-top:12px;background:var(--s-card);border:1px solid var(--s-line);border-radius:8px;overflow-x:auto}
+.clean-tbl{width:100%;border-collapse:collapse;font-size:13px}
+.clean-tbl th,.clean-tbl td{padding:9px 13px;border-bottom:1px solid var(--s-line);text-align:left;vertical-align:top;color:var(--s-ink2)}
+.clean-tbl thead th{background:var(--s-soft);font-size:11.5px;font-weight:700;color:var(--s-muted)}
+.clean-tbl tbody tr:last-child td{border-bottom:none}
+.clean-tbl td.col-name{font-weight:700;color:var(--s-ink);white-space:nowrap}
+.clean-tbl td.col-io{font-family:var(--ui-mono);font-size:11.5px;color:var(--s-accent)}
+
+/* === 04 DEEP-READING INFOGRAPHIC ATLAS (《原则》10-Page Paginated Style) === */
+.atlas-nav{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+  margin-bottom:14px;
+}
+#stageRoot[data-vp="phone"] .atlas-nav{padding:12px 12px 0;margin-bottom:8px}
+.atlas-dots{display:flex;flex-wrap:wrap;gap:6px}
+.atlas-dot{
+  border:1px solid var(--s-line);background:var(--s-card);color:var(--s-ink2);
+  padding:5px 11px;border-radius:999px;font-size:12px;font-weight:600;
+}
+.atlas-dot.active{background:var(--s-accent);border-color:var(--s-accent);color:#fff}
+.atlas-sheet{
+  position:relative;overflow:hidden;
+  background:var(--s-card);border:1px solid var(--s-line);border-left:7px solid var(--s-accent);
+  border-radius:10px;padding:28px 34px 22px;
+  display:flex;flex-direction:column;gap:20px;color:var(--s-ink);
+}
+#stageRoot[data-vp="phone"] .atlas-sheet{border-radius:0;border-right:none;border-top:none;padding:18px 16px}
+.atlas-eyebrow{font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--s-accent);text-transform:uppercase}
+.atlas-title{margin:4px 0 6px;font-family:var(--s-head-font);font-size:28px;font-weight:800;line-height:1.2;color:var(--s-ink)}
+#stageRoot[data-vp="phone"] .atlas-title{font-size:21px}
+.atlas-sub{margin:0;font-size:14px;color:var(--s-ink2);line-height:1.6}
+
+.atlas-grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.atlas-grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#stageRoot[data-vp="phone"] .atlas-grid-3,#stageRoot[data-vp="phone"] .atlas-grid-2{grid-template-columns:1fr}
+.atlas-box{
+  background:var(--s-bg);border:1px solid var(--s-line);border-top:3px solid var(--s-accent2);
+  border-radius:8px;padding:14px 16px;
+}
+.atlas-box.hl{border-top-color:var(--s-accent)}
+.atlas-box small{display:block;font-size:11px;font-weight:700;color:var(--s-accent);margin-bottom:4px;font-family:var(--ui-mono)}
+.atlas-box h4{margin:0 0 6px;font-size:15px;font-weight:800;color:var(--s-ink)}
+.atlas-box p{margin:0;font-size:13px;line-height:1.6;color:var(--s-ink2)}
+
+.atlas-steps{display:flex;flex-direction:column;gap:10px}
+.atlas-step{
+  display:flex;align-items:stretch;background:var(--s-bg);border:1px solid var(--s-line);border-radius:8px;overflow:hidden;
+}
+.atlas-step-num{
+  width:68px;flex-shrink:0;background:var(--s-accent);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-family:var(--ui-mono);font-size:20px;font-weight:800;
+}
+.atlas-step-num.c2{background:var(--s-accent2)}
+.atlas-step-num.c3{background:var(--s-accent3)}
+.atlas-step-body{padding:12px 16px;flex:1}
+.atlas-step-body h4{margin:0 0 4px;font-size:15px;font-weight:800;color:var(--s-ink)}
+.atlas-step-body p{margin:0 0 6px;font-size:13px;color:var(--s-ink2);line-height:1.55}
+.atlas-pill{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:4px;background:var(--s-soft);color:var(--s-accent);border:1px solid var(--s-line)}
+
+.atlas-banner{
+  background:var(--s-soft);border:1px solid var(--s-line);border-left:4px solid var(--s-accent2);
+  border-radius:8px;padding:13px 16px;font-size:13px;color:var(--s-ink);line-height:1.65;
+}
+.atlas-banner b{color:var(--s-accent)}
+
+.atlas-tbl{width:100%;border-collapse:collapse;font-size:13px}
+.atlas-tbl th,.atlas-tbl td{padding:10px 12px;border-bottom:1px solid var(--s-line);text-align:left;vertical-align:top;color:var(--s-ink2)}
+.atlas-tbl thead th{background:var(--s-soft);color:var(--s-ink);font-weight:700;font-size:12px}
+.atlas-tbl td strong{color:var(--s-ink)}
+.atlas-tbl a{color:var(--s-accent);font-weight:700;text-decoration:underline}
+
+.atlas-foot{
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;
+  padding-top:14px;border-top:1px solid var(--s-line);font-size:11.5px;color:var(--s-muted);
+}
+.atlas-foot .pg-num{font-family:var(--ui-mono);font-weight:800;color:var(--s-ink)}
+
+/* === 05 CLIENT-READY SPOKEN PRESENTATION BOARD + FULL 08 SCRIPT === */
+.deck-board{
+  background:var(--s-card);border:1px solid var(--s-line);border-radius:10px;
+  padding:24px 26px 20px;display:flex;flex-direction:column;gap:18px;
+}
+#stageRoot[data-vp="phone"] .deck-board{border:none;border-radius:0;padding:16px 14px}
+.deck-head{
+  display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px;
+  padding-bottom:12px;border-bottom:1.5px solid var(--s-ink);
+}
+.deck-head h2{margin:0;font-family:var(--s-head-font);font-size:21px;font-weight:800;color:var(--s-ink)}
+.deck-head .type-chip{font-size:12px;font-weight:700;color:var(--s-accent);letter-spacing:.05em}
+
+.deck-two{display:grid;grid-template-columns:1fr 1.25fr;gap:18px;align-items:stretch}
+#stageRoot[data-vp="phone"] .deck-two,#stageRoot[data-vp="a4"] .deck-two{grid-template-columns:1fr}
+.deck-panel{
+  background:var(--s-bg);border:1px solid var(--s-line);border-radius:8px;
+  padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;
+}
+.deck-panel-title{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  font-size:13.5px;font-weight:800;color:var(--s-ink);
+}
+.deck-panel-title span{font-size:11.5px;font-weight:700;color:var(--s-accent)}
+.deck-panel-note{margin:0;font-size:12px;color:var(--s-ink2);line-height:1.55}
+
+.deck-script-strip{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;
+  padding-top:14px;border-top:1px solid var(--s-line);
+}
+#stageRoot[data-vp="phone"] .deck-script-strip{grid-template-columns:1fr}
+#stageRoot[data-vp="tablet"] .deck-script-strip,#stageRoot[data-vp="a4"] .deck-script-strip{grid-template-columns:repeat(2,1fr)}
+.ds-cell{border-left:2.5px solid var(--s-accent);padding-left:11px}
+.ds-cell small{display:block;font-size:11px;font-weight:700;color:var(--s-muted);margin-bottom:3px}
+.ds-cell p{margin:0;font-size:13px;font-weight:600;color:var(--s-ink);line-height:1.5}
+
+.script-full-box{
+  background:var(--s-bg);border:1px solid var(--s-line);border-left:4px solid var(--s-accent);
+  border-radius:8px;padding:16px 18px;
+}
+.script-full-body{white-space:pre-line;font-size:13.5px;line-height:1.85;color:var(--s-ink);margin-top:8px}
+.script-full-pin{margin-top:12px;padding-top:10px;border-top:1px dashed var(--s-line);font-size:12.5px;color:var(--s-ink2)}
+.script-full-pin b{color:var(--s-accent)}
+.deck-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--s-muted);padding-top:4px}
+
+/* Editable 10-Field Table */
+.sp-card{background:var(--s-card);border:1px solid var(--s-line);border-radius:8px;overflow:hidden}
+#stageRoot[data-vp="phone"] .sp-card{border:none;border-radius:0}
+.sp-table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.68}
+.sp-table th,.sp-table td{padding:10px 16px;border-bottom:1px solid var(--s-line);text-align:left;vertical-align:top}
+.sp-table thead th{background:var(--s-soft);font-size:11.5px;color:var(--s-muted);font-weight:700}
+.sp-table tr.grp td{background:var(--s-soft);font-weight:700;font-size:12.5px;color:var(--s-ink);padding:7px 16px}
+.sp-table tr.grp td small{margin-left:8px;color:var(--s-accent);font-family:var(--ui-mono);font-size:11px}
+.sp-field{width:142px;font-weight:700;color:var(--s-accent);white-space:nowrap}
+.sp-ref{display:block;font-family:var(--ui-mono);font-size:10.5px;color:var(--s-muted);font-weight:500;margin-top:2px}
+.sp-edit{white-space:pre-wrap;color:var(--s-ink);border:1px dashed transparent;border-radius:4px;padding:3px 6px;margin:-3px -6px;outline:none}
+.sp-edit:hover{border-color:var(--s-line);background:var(--s-soft)}
+.sp-edit:focus{border-color:var(--s-accent);background:var(--s-bg);border-style:solid}
+#stageRoot[data-vp="phone"] .sp-table thead{display:none}
+#stageRoot[data-vp="phone"] .sp-table tr:not(.grp){display:block;border-bottom:1px solid var(--s-line);padding:8px 12px}
+#stageRoot[data-vp="phone"] .sp-table tr:not(.grp) td{display:block;border:none;padding:2px 0;width:auto!important}
+
+.toast{
+  position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+  background:#161817;color:#fff;padding:8px 16px;border-radius:999px;
+  font-size:12px;font-weight:600;z-index:200;opacity:0;pointer-events:none;transition:opacity .2s;
+}
+.toast.show{opacity:1}
+
+/* === V10.1 《原则》-Grade Visual Atlas Archetypes (100% --s-* semantic vars) === */
+.at-flow-3{display:grid;grid-template-columns:1fr 22px 1fr 22px 1fr;gap:8px;align-items:center}
+.at-flow-4{display:grid;grid-template-columns:1fr 18px 1fr 18px 1fr 18px 1fr;gap:6px;align-items:center}
+.at-arrow-r{text-align:center;font-weight:800;color:var(--s-accent);font-size:16px;user-select:none}
+.at-arrow-d{display:flex;justify-content:center;padding:2px 0;color:var(--s-muted)}
+.at-skel-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.at-skel-col{background:var(--s-soft);border:1px solid var(--s-line);border-top:3px solid var(--s-accent);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.at-skel-col.c2{border-top-color:var(--s-accent2)}
+.at-skel-col.c3{border-top-color:var(--s-accent3)}
+.at-skel-col h5{margin:0;font-size:12px;letter-spacing:.06em;color:var(--s-accent);text-transform:uppercase}
+.at-skel-col.c2 h5{color:var(--s-accent2)}
+.at-skel-col.c3 h5{color:var(--s-accent3)}
+.at-skel-item{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.45;color:var(--s-ink2)}
+.at-skel-badge{flex:0 0 22px;height:22px;border-radius:50%;background:var(--s-accent);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.at-skel-col.c2 .at-skel-badge{background:var(--s-accent2)}
+.at-skel-col.c3 .at-skel-badge{background:var(--s-accent3)}
+.at-dark-bar{background:var(--s-ink);color:var(--s-bg);border-radius:10px;padding:16px 20px;display:flex;flex-direction:column;gap:6px}
+.at-dark-bar .at-db-eyebrow{font-size:11px;letter-spacing:.08em;opacity:.72;text-transform:uppercase}
+.at-dark-bar .at-db-main{font-size:16px;font-weight:700;line-height:1.45}
+.at-dark-bar .at-db-sub{font-size:12.5px;opacity:.82;line-height:1.5}
+.at-eq-bar{background:var(--s-soft);border:1px solid var(--s-line);border-left:4px solid var(--s-accent2);border-radius:8px;padding:14px 18px}
+.at-eq-bar strong{font-size:15.5px;color:var(--s-ink);display:block;margin-bottom:4px}
+.at-eq-bar span{font-size:12px;color:var(--s-muted)}
+.at-loop-bracket{border:2px solid var(--s-accent);border-top:none;border-radius:0 0 12px 12px;margin:4px 28px 0;padding:10px 14px 8px;text-align:center;font-size:13px;font-weight:700;color:var(--s-accent);position:relative}
+.at-svg-stage{background:var(--s-bg);border:1px solid var(--s-line);border-radius:10px;padding:14px;display:flex;justify-content:center;align-items:center}
+.at-svg-stage svg{width:100%;max-width:780px;height:auto;display:block}
+.at-tree-outcomes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:4px}
+.at-outcome{background:var(--s-soft);border:1px solid var(--s-line);border-top:3px solid var(--s-accent2);border-radius:10px;padding:14px 16px}
+.at-outcome.right{border-top-color:var(--s-accent)}
+.at-outcome small{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--s-card);border:1px solid var(--s-line);color:var(--s-ink);margin-bottom:8px}
+.at-outcome h4{margin:0 0 6px;font-size:14.5px;color:var(--s-ink)}
+.at-outcome p{margin:0;font-size:13px;line-height:1.55;color:var(--s-ink2)}
+.at-matrix-tbl{width:100%;border-collapse:collapse;font-size:13px;border:1px solid var(--s-line);border-radius:8px;overflow:hidden}
+.at-matrix-tbl th{background:var(--s-ink);color:var(--s-bg);text-align:left;padding:11px 14px;font-weight:700;font-size:12.5px}
+.at-matrix-tbl td{padding:11px 14px;border-top:1px solid var(--s-line);color:var(--s-ink2);vertical-align:top;line-height:1.5;background:var(--s-card)}
+.at-matrix-tbl tr:nth-child(even) td{background:var(--s-soft)}
+.at-matrix-tbl td:first-child{border-left:4px solid var(--s-accent);font-weight:700;color:var(--s-ink);white-space:nowrap}
+.at-matrix-tbl tr:nth-child(3n+2) td:first-child{border-left-color:var(--s-accent2)}
+.at-matrix-tbl tr:nth-child(3n) td:first-child{border-left-color:var(--s-accent3)}
+@media(max-width:720px){
+  .at-flow-3,.at-flow-4,.at-skel-3,.at-tree-outcomes{grid-template-columns:1fr}
+  .at-arrow-r{transform:rotate(90deg)}
+}
+body.vp-phone .at-flow-3,body.vp-phone .at-flow-4,body.vp-phone .at-skel-3,body.vp-phone .at-tree-outcomes{grid-template-columns:1fr}
+body.vp-phone .at-arrow-r{transform:rotate(90deg)}
+
+
+/* === V10.2 Image-Model Editorial Visuals (Zero SVG in 01 Cover & 04 Atlas) === */
+.poster-hero-img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--s-line);box-shadow:0 10px 28px rgba(0,0,0,.14);object-fit:cover}
+.at-img-stage{margin:0;background:var(--s-soft);border:1px solid var(--s-line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.06)}
+.at-img-stage img{width:100%;max-width:860px;height:auto;display:block;border-radius:8px;border:1px solid var(--s-line)}
+.at-img-stage figcaption{font-size:12px;color:var(--s-muted);text-align:center;line-height:1.45}
+.at-arrow-d{display:flex;justify-content:center;align-items:center;height:20px;font-size:15px;font-weight:800;color:var(--s-accent);user-select:none}
+
+
+/* === V10.3 Interactive Animated HTML5 Canvas Charts (lieflat-charts Lupi + Glance Grammar) === */
+.at-canvas-card{background:var(--s-card);border:1px solid var(--s-line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;position:relative;box-shadow:0 6px 20px rgba(0,0,0,.04)}
+.at-canvas-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--s-line);padding-bottom:8px}
+.at-canvas-head strong{font-size:13.5px;color:var(--s-ink);letter-spacing:.01em}
+.at-canvas-head span{font-size:11.5px;color:var(--s-muted)}
+.at-canvas-wrap{position:relative;width:100%;height:260px}
+.at-canvas-wrap.tall{height:310px}
+.at-canvas-wrap canvas{width:100%;height:100%;display:block;cursor:crosshair}
+.at-tip{position:absolute;pointer-events:none;background:var(--s-ink);color:var(--s-bg);font-size:12px;line-height:1.45;padding:8px 11px;border-radius:8px;max-width:260px;box-shadow:0 8px 24px rgba(0,0,0,.22);opacity:0;transition:opacity .15s ease;z-index:20}
+.at-tip.show{opacity:1}
+
+
+/* === V10.4 Full-Stage Editorial Chart Engine (6 Distinct Chart Archetypes, Zero Decorative Filler) === */
+.at-stage-wrap{position:relative;width:100%;height:360px;background:var(--s-bg);border:1px solid var(--s-line);border-radius:10px;overflow:hidden}
+.at-stage-wrap.h390{height:390px}
+.at-stage-wrap canvas{width:100%;height:100%;display:block;cursor:pointer}
+.at-kpi-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.at-kpi{background:var(--s-soft);border:1px solid var(--s-line);border-top:3px solid var(--s-accent);border-radius:8px;padding:10px 12px}
+.at-kpi.c2{border-top-color:var(--s-accent2)}
+.at-kpi small{display:block;font-size:11px;color:var(--s-muted);margin-bottom:3px}
+.at-kpi strong{display:block;font-size:18px;font-weight:800;color:var(--s-ink);line-height:1.2}
+.at-kpi span{display:block;font-size:11.5px;color:var(--s-ink2);margin-top:3px}
+.at-inspect-bar{background:var(--s-soft);border:1px solid var(--s-line);border-left:4px solid var(--s-accent);border-radius:8px;padding:12px 15px;font-size:13px;line-height:1.55;color:var(--s-ink2)}
+.at-inspect-bar strong{color:var(--s-ink)}
+@media(max-width:720px){.at-kpi-strip{grid-template-columns:repeat(2,1fr)}.at-stage-wrap{height:310px}.at-stage-wrap.h390{height:340px}}
+body.vp-phone .at-kpi-strip{grid-template-columns:repeat(2,1fr)}
+body.vp-phone .at-stage-wrap{height:300px}
+body.vp-phone .at-stage-wrap.h390{height:330px}
+
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <svg class="brand-svg" viewBox="0 0 218 44" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="技域 JIYU · CRAFT DOMAIN">
+    <rect x="2" y="4" width="36" height="36" rx="5.5" fill="none" stroke="#161817" stroke-width="2.4"/>
+    <rect x="24.5" y="9.5" width="8" height="8" rx="1" fill="#c0321b"/>
+    <path d="M18.5 12.5 V32.5 M10.5 22.5 H27.5 M18.5 23 L11.5 31.5" stroke="#161817" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <line x1="51" y1="9" x2="51" y2="35" stroke="#d5d8d3" stroke-width="1.2"/>
+    <text x="64" y="23.5" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Noto Sans SC',sans-serif" font-size="18.5" font-weight="700" letter-spacing="3.2" fill="#161817">技域</text>
+    <text x="64.5" y="36.5" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="8.6" font-weight="600" letter-spacing="2.2" fill="#7c827e">JIYU · CRAFT DOMAIN</text>
+  </svg>
+
+  <nav class="nav" id="nav"></nav>
+
+  <div class="top-controls">
+    <div class="vp-group" id="vpGroup" aria-label="画幅尺寸切换">
+      <button type="button" data-vp="pc" class="active">PC</button>
+      <button type="button" data-vp="tablet">平板</button>
+      <button type="button" data-vp="phone">手机 9:16</button>
+      <button type="button" data-vp="a4">A4竖版</button>
+    </div>
+    <select id="styleSelect" class="style-select" aria-label="切换10赛道内容风格"></select>
+  </div>
+</header>
+
+<div class="stage-outer">
+  <div id="stageRoot" data-vp="pc"><div class="vp-scroll" id="vpInner"></div></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script id="appData" type="application/json">{}</script>
+<script>
+'use strict';
+(() => {
+  const RAW = JSON.parse(document.getElementById('appData').textContent);
+  const liveSpoken = JSON.parse(JSON.stringify(RAW.spokenCards || []));
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const getField = (card, key) => (card && card.fields || []).find(f => f.key === key) || { text: '', label: key, ref: '' };
+
+  const NAV = [
+    ['overview', '封面海报'],
+    ['pipeline', '完整链路'],
+    ['subchains', '子链与模块'],
+    ['principles', '原理与方法'],
+    ['spoken', '口播十字段卡'],
+  ];
+
+  const state = {
+    page: 'overview',
+    styleId: RAW.defaultStyleId || (RAW.styles && RAW.styles[0] ? RAW.styles[0].id : 'S01'),
+    vp: 'pc',
+    step: -1, playing: false, timer: 0, full: false,
+    drawerOpen: false, drawerNodeId: (RAW.nodes && RAW.nodes[0]) ? RAW.nodes[0].id : null,
+    subId: (RAW.subchains && RAW.subchains[0]) ? RAW.subchains[0].id : 'sc1',
+    subStep: -1, subPlaying: false, subTimer: 0,
+    atlasPage: 0,
+    spokenIdx: 0,
+    spokenView: 'board',
+  };
+
+  let dotRaf = 0;
+  const curStyle = () => (RAW.styles || []).find(s => s.id === state.styleId) || RAW.styles[0];
+
+  function applyStyleTokens() {
+    const s = curStyle();
+    const root = document.getElementById('stageRoot');
+    root.dataset.vp = state.vp;
+    if (document.body && document.body.classList) document.body.classList.toggle('vp-phone', state.vp === 'phone');
+    root.style.setProperty('--s-bg', s.bg);
+    root.style.setProperty('--s-card', s.card);
+    root.style.setProperty('--s-soft', s.soft);
+    root.style.setProperty('--s-ink', s.ink);
+    root.style.setProperty('--s-ink2', s.ink2);
+    root.style.setProperty('--s-muted', s.muted);
+    root.style.setProperty('--s-accent', s.accent);
+    root.style.setProperty('--s-accent2', s.accent2);
+    root.style.setProperty('--s-accent3', s.accent3 || s.accent2);
+    root.style.setProperty('--s-line', s.line);
+    const fontMap = {
+      serif: '"Songti SC","Noto Serif SC","STSong",Georgia,serif',
+      mono: 'ui-monospace,SFMono-Regular,Menlo,Consolas,monospace',
+      sans: '-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",sans-serif',
+    };
+    root.style.setProperty('--s-head-font', fontMap[s.font] || fontMap.sans);
+  }
+
+  const sel = document.getElementById('styleSelect');
+  sel.innerHTML = (RAW.styles || []).map(s => `<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('');
+  sel.value = state.styleId;
+  sel.addEventListener('change', () => {
+    state.styleId = sel.value;
+    render();
+    showToast(`全页同步切换：${curStyle().name}`);
+  });
+
+  function stopPlay() {
+    clearInterval(state.timer); state.timer = 0; state.playing = false;
+    clearInterval(state.subTimer); state.subTimer = 0; state.subPlaying = false;
+    if (typeof cancelAnimationFrame === 'function') cancelAnimationFrame(dotRaf);
+    dotRaf = 0;
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    if (!el) return;
+    el.textContent = msg; el.classList.add('show');
+    clearTimeout(el._t);
+    el._t = setTimeout(() => el.classList.remove('show'), 1900);
+  }
+
+  async function copyText(txt) {
+    try { await navigator.clipboard.writeText(txt); }
+    catch {
+      const ta = document.createElement('textarea');
+      ta.value = txt; document.body.appendChild(ta); ta.select();
+      document.execCommand('copy'); ta.remove();
+    }
+    showToast('已复制最新内容到剪贴板');
+  }
+
+  function renderNav() {
+    document.getElementById('nav').innerHTML = NAV.map(([id, label], i) =>
+      `<button type="button" data-page="${id}" class="${state.page === id ? 'active' : ''}"><span class="n">${String(i+1).padStart(2,'0')}</span>${esc(label)}</button>`
+    ).join('');
+    document.querySelectorAll('#vpGroup button').forEach(b => b.classList.toggle('active', b.dataset.vp === state.vp));
+    sel.value = state.styleId;
+  }
+
+  function buildFlowSvg(nodes, edges, lanes, svgId) {
+    const s = curStyle();
+    const isVert = state.vp === 'phone';
+    const nodeFill = s.dark ? s.card : '#ffffff';
+    const colAccents = [s.accent2, s.accent3 || s.accent2, s.accent];
+
+    if (isVert) {
+      const gap = 114, startY = 18, w = 316, h = 84, x = 16;
+      const totalH = startY + nodes.length * gap + 12;
+      const vEdges = nodes.slice(0, -1).map((n, i) => {
+        const y1 = startY + i * gap + h;
+        const y2 = startY + (i + 1) * gap;
+        const eObj = edges.find(e => e.src === n.id && e.dst === nodes[i + 1].id);
+        const eid = eObj ? eObj.id : `ve${i}`;
+        return `<g class="svg-edge" data-edge="${eid}"><path class="edge-path" d="M ${x + w / 2} ${y1} L ${x + w / 2} ${y2}" fill="none" stroke="${s.muted}" stroke-width="2" marker-end="url(#arrNormal)"/></g>`;
+      }).join('');
+      const vNodes = nodes.map((n, i) => {
+        const y = startY + i * gap;
+        const ac = colAccents[n.col % 3];
+        return `
+        <g class="svg-node" data-node="${n.id}" tabindex="0" role="button">
+          <rect class="node-pulse" x="${x - 3}" y="${y - 3}" width="${w + 6}" height="${h + 6}" rx="10" fill="none" stroke="${s.accent}" opacity="0"/>
+          <rect class="node-box" x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${nodeFill}" stroke="${s.line}" stroke-width="1.4"/>
+          <rect x="${x}" y="${y}" width="4.5" height="${h}" rx="2" fill="${ac}"/>
+          <text x="${x + 16}" y="${y + 22}" font-size="10.5" font-weight="700" font-family="ui-monospace,monospace" fill="${ac}">${esc(n.id.toUpperCase())}${n.time ? ' · ' + esc(n.time) : ''}</text>
+          <text x="${x + 16}" y="${y + 44}" font-size="14" font-weight="700" fill="${s.ink}">${esc(n.title)}</text>
+          <text x="${x + 16}" y="${y + 66}" font-size="11" fill="${s.muted}">${esc(n.sub.slice(0, 22))}${n.sub.length > 22 ? '…' : ''}</text>
+        </g>`;
+      }).join('');
+      return `
+      <svg id="${svgId}" viewBox="0 0 348 ${totalH}" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arrNormal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="${s.muted}"/></marker>
+          <marker id="arrActive" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M 0 1 L 9 5 L 0 9 z" fill="${s.accent}"/></marker>
+        </defs>
+        ${vEdges}${vNodes}<g id="${svgId}-dots"></g>
+      </svg>`;
+    }
+
+    const laneHtml = (lanes || []).map((l, idx) => `
+      <g class="svg-lane">
+        <rect x="${l.x}" y="${l.y}" width="${l.w}" height="${l.h}" rx="10" fill="${s.soft}" fill-opacity="${s.dark ? '0.6' : '0.85'}" stroke="${s.line}" stroke-width="1"/>
+        <text x="${l.x + 18}" y="${l.y + 30}" font-size="12.5" font-weight="700" letter-spacing="1" fill="${colAccents[idx % 3]}">${esc(l.title)}</text>
+      </g>`).join('');
+    const edgeHtml = edges.map(e => {
+      const stroke = e.kind === 'return' ? s.accent : s.muted;
+      const dash = e.kind === 'main' ? '' : 'stroke-dasharray="5 4"';
+      const marker = e.kind === 'return' ? 'url(#arrReturn)' : 'url(#arrNormal)';
+      return `<g class="svg-edge" data-edge="${e.id}"><path class="edge-path" d="${e.d}" fill="none" stroke="${stroke}" stroke-width="1.8" ${dash} marker-end="${marker}"/></g>`;
+    }).join('');
+    const nodeHtml = nodes.map(n => {
+      const ac = colAccents[n.col % 3];
+      return `
+      <g class="svg-node" data-node="${n.id}" tabindex="0" role="button">
+        <rect class="node-pulse" x="${n.x - 4}" y="${n.y - 4}" width="${n.w + 8}" height="${n.h + 8}" rx="11" fill="none" stroke="${s.accent}" opacity="0"/>
+        <rect class="node-box" x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="8" fill="${nodeFill}" stroke="${s.line}" stroke-width="1.4"/>
+        <rect x="${n.x}" y="${n.y}" width="4.5" height="${n.h}" rx="2" fill="${ac}"/>
+        <text x="${n.x + 18}" y="${n.y + 24}" font-size="10.5" font-weight="700" font-family="ui-monospace,monospace" fill="${ac}">${esc(n.id.toUpperCase())}${n.time ? ' · ' + esc(n.time) : ''}</text>
+        <text x="${n.x + 18}" y="${n.y + 47}" font-size="14.5" font-weight="700" fill="${s.ink}">${esc(n.title)}</text>
+        <foreignObject x="${n.x + 18}" y="${n.y + 54}" width="${n.w - 30}" height="44">
+          <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:11.5px;line-height:1.45;color:${s.muted};overflow:hidden">${esc(n.sub)}</div>
+        </foreignObject>
+      </g>`;
+    }).join('');
+    return `
+    <svg id="${svgId}" viewBox="0 0 1118 552" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arrNormal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="${s.muted}"/></marker>
+        <marker id="arrReturn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="${s.accent}"/></marker>
+        <marker id="arrActive" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M 0 1 L 9 5 L 0 9 z" fill="${s.accent}"/></marker>
+      </defs>
+      ${laneHtml}${edgeHtml}${nodeHtml}<g id="${svgId}-dots"></g>
+    </svg>`;
+  }
+
+  function renderDrawerHtml(nodeId) {
+    if (!state.drawerOpen) return '';
+    const n = (RAW.nodes || []).find(x => x.id === nodeId) || RAW.nodes[0];
+    if (!n) return '';
+    const up = (RAW.edges || []).filter(e => e.dst === n.id).map(e => RAW.nodes.find(x => x.id === e.src)).filter(Boolean);
+    const dn = (RAW.edges || []).filter(e => e.src === n.id).map(e => RAW.nodes.find(x => x.id === e.dst)).filter(Boolean);
+    const mkLinks = arr => arr.length
+      ? arr.map(x => `<button type="button" class="drawer-link-btn" data-node="${x.id}">${esc(x.id.toUpperCase())} ${esc(x.title)}</button>`).join('')
+      : `<span style="font-size:12px;color:var(--s-muted)">无（起止端点）</span>`;
+    return `
+      <aside class="drawer" aria-label="节点详情说明侧边栏">
+        <div class="drawer-head">
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="d-id">${esc(n.id.toUpperCase())}</span>
+            <b>${esc(n.title)}</b>
+          </div>
+          <button type="button" class="drawer-close" data-act="toggle-drawer">收起 ✕</button>
+        </div>
+        ${n.time ? `<div style="font-size:11.5px;font-family:var(--ui-mono);color:var(--s-accent)">来源位置 / 阶段：${esc(n.time)}</div>` : ''}
+        <div class="drawer-sec"><small>核心功能与底层机制</small><p>${esc(n.detail || n.act)}</p></div>
+        <div class="drawer-sec"><small>输入 → 输出契约</small><div class="drawer-io">IN：${esc(n.in)}<br>OUT：${esc(n.out)}</div></div>
+        <div class="drawer-sec"><small>上游输入节点</small><div class="drawer-links">${mkLinks(up)}</div></div>
+        <div class="drawer-sec"><small>下游流向节点</small><div class="drawer-links">${mkLinks(dn)}</div></div>
+        ${n.guard ? `<div class="drawer-sec" style="border-left:3px solid var(--s-accent)"><small>实操边界与避坑提醒</small><p>${esc(n.guard)}</p></div>` : ''}
+      </aside>`;
+  }
+
+  function animateActiveDots(svg) {
+    if (typeof cancelAnimationFrame === 'function') cancelAnimationFrame(dotRaf);
+    if (!svg || typeof requestAnimationFrame !== 'function') return;
+    const s = curStyle();
+    const dotLayer = svg.querySelector('[id$="-dots"]');
+    if (!dotLayer) return;
+    dotLayer.innerHTML = '';
+    const activePaths = [...svg.querySelectorAll('.svg-edge.is-active .edge-path')];
+    if (!activePaths.length || typeof activePaths[0].getTotalLength !== 'function') return;
+    const particles = activePaths.map(p => {
+      const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      c.setAttribute('r', '4.4'); c.setAttribute('fill', s.accent);
+      c.setAttribute('stroke', '#ffffff'); c.setAttribute('stroke-width', '1.5');
+      dotLayer.appendChild(c);
+      return { path: p, len: p.getTotalLength(), el: c };
+    });
+    const start = performance.now();
+    function tick(now) {
+      const t = ((now - start) % 1200) / 1200;
+      for (const item of particles) {
+        const pt = item.path.getPointAtLength(item.len * t);
+        item.el.setAttribute('cx', pt.x.toFixed(1));
+        item.el.setAttribute('cy', pt.y.toFixed(1));
+      }
+      dotRaf = requestAnimationFrame(tick);
+    }
+    dotRaf = requestAnimationFrame(tick);
+  }
+
+  function applyStepHighlight(svgId, steps, stepIdx) {
+    const svg = document.getElementById(svgId);
+    if (!svg) return;
+    const s = curStyle();
+    const isStepping = stepIdx >= 0 && stepIdx < steps.length;
+    svg.classList.toggle('is-playing', isStepping);
+    const visitedNodes = new Set(), visitedEdges = new Set();
+    if (isStepping) {
+      for (let i = 0; i < stepIdx; i++) {
+        visitedNodes.add(steps[i].node);
+        (steps[i].edges || []).forEach(e => visitedEdges.add(e));
+      }
+    }
+    const cur = isStepping ? steps[stepIdx] : null;
+    const activeEdges = new Set(cur ? (cur.edges || []) : []);
+    svg.querySelectorAll('.svg-node').forEach(el => {
+      const id = el.dataset.node;
+      const on = !!cur && cur.node === id;
+      el.classList.toggle('is-active', on);
+      el.classList.toggle('is-visited', !!cur && !on && visitedNodes.has(id));
+      const box = el.querySelector('.node-box');
+      if (box) box.setAttribute('stroke', on ? s.accent : s.line);
+    });
+    svg.querySelectorAll('.svg-edge').forEach(el => {
+      const id = el.dataset.edge;
+      const on = isStepping && activeEdges.has(id);
+      el.classList.toggle('is-active', on);
+      el.classList.toggle('is-visited', isStepping && !on && visitedEdges.has(id));
+      const p = el.querySelector('.edge-path');
+      if (p) {
+        p.setAttribute('stroke', on ? s.accent : s.muted);
+        p.setAttribute('marker-end', on ? 'url(#arrActive)' : 'url(#arrNormal)');
+      }
+    });
+    if (isStepping) animateActiveDots(svg);
+    else {
+      if (typeof cancelAnimationFrame === 'function') cancelAnimationFrame(dotRaf);
+      const dl = svg.querySelector('[id$="-dots"]'); if (dl) dl.innerHTML = '';
+    }
+  }
+
+  function renderOverview() {
+    const s = curStyle(), p = RAW.poster;
+    const layoutCls = s.coverLayout || (s.dark ? 'layout-band' : (s.font === 'serif' ? 'layout-atlas' : 'layout-split'));
+    const tags = (p.verticalTags || []).map(t => `<span><i>+</i>${esc(t)}</span>`).join('');
+    return `
+      <article class="poster ${layoutCls} ${s.dark ? 'is-dark' : ''}">
+        ${p.customArt ? `<img class="poster-bg-img" src="${p.customArt}" alt="本轮专属主视觉海报图">` : ''}
+        <div class="poster-scrim"></div>
+        <header class="poster-top">
+          <span>${esc(p.topLeft)}</span>
+          <span class="track-tag">${esc(s.track)}</span>
+        </header>
+        <section class="poster-mid">
+          <h1 class="poster-display">${esc(p.headlineTop)}<span class="accent-line">${esc(p.headlineMain)}</span></h1>
+          <p class="poster-lead">${esc(p.subClaim)}</p>
+          <div class="poster-vtags">${tags}</div>
+          <div class="poster-cta">
+            <button type="button" class="s-btn primary" data-page="pipeline">▶ 动态链路演示</button>
+            <button type="button" class="s-btn" data-page="principles">精读信息图（${(RAW.atlasPages || []).length} 页）</button>
+            <button type="button" class="s-btn" data-page="spoken">口播十字段卡</button>
+          </div>
+        </section>
+        <footer class="poster-foot">
+          <blockquote>“${esc(p.quote)}”</blockquote>
+          <small>${esc(p.artNote)}</small>
+        </footer>
+      </article>`;
+  }
+
+  function renderPipeline() {
+    const lanes = RAW.lanes || [
+      { x: 20,  y: 22, w: 334, h: 500, title: '一 · 阶段一' },
+      { x: 392, y: 22, w: 334, h: 500, title: '二 · 阶段二' },
+      { x: 764, y: 22, w: 334, h: 500, title: '三 · 阶段三' },
+    ];
+    const cur = state.step >= 0 ? RAW.playSteps[state.step] : null;
+    const cueHtml = cur ? `<b>${String(state.step + 1).padStart(2, '0')}</b>${esc(cur.cue.replace(/^\d+\s*/, ''))}` : `点击「播放」演示动态链路，或点击任意节点打开右侧说明栏。`;
+    const activeNodeId = cur ? cur.node : state.drawerNodeId;
+    return `
+      <div class="stage-shell">
+        <div class="stage-card ${state.full ? 'is-full' : ''}">
+          <div class="stage-canvas">${buildFlowSvg(RAW.nodes, RAW.edges, lanes, 'pipeSvg')}</div>
+          <div class="stage-bar">
+            <div class="stage-controls">
+              <button type="button" class="ctrl primary ${state.playing ? 'playing' : ''}" data-act="pipe-play">${state.playing ? '⏸ 暂停' : '▶ 播放'}</button>
+              <button type="button" class="ctrl" data-act="pipe-prev">‹ 上一步</button>
+              <button type="button" class="ctrl" data-act="pipe-next">下一步 ›</button>
+              <button type="button" class="ctrl" data-act="pipe-reset">全图</button>
+              <button type="button" class="ctrl ${state.drawerOpen ? 'active-toggle' : ''}" data-act="toggle-drawer">${state.drawerOpen ? '收起说明栏' : '☰ 节点说明栏'}</button>
+              <button type="button" class="ctrl" data-act="pipe-full">${state.full ? '退出全屏' : '⛶ 全屏'}</button>
+            </div>
+            <div class="stage-step-text">${cueHtml}</div>
+            <div class="stage-progress">${state.step < 0 ? '全图' : `${state.step + 1} / ${RAW.playSteps.length}`}</div>
+          </div>
+        </div>
+        ${renderDrawerHtml(activeNodeId)}
+      </div>`;
+  }
+
+  function renderSubchains() {
+    const sc = RAW.subchains.find(s => s.id === state.subId) || RAW.subchains[0];
+    const subNodes = RAW.nodes.filter(n => sc.nodes.includes(n.id));
+    const subEdges = RAW.edges.filter(e => sc.edges.includes(e.id));
+    const tabs = RAW.subchains.map(s => `<button type="button" data-sub="${s.id}" class="${s.id === sc.id ? 'active' : ''}">${esc(s.title)}</button>`).join('');
+    const rows = subNodes.map(n => `
+      <tr style="cursor:pointer" data-node="${n.id}">
+        <td class="col-name">${esc(n.id.toUpperCase())} ${esc(n.title)}</td>
+        <td class="col-io">${esc(n.in)} → ${esc(n.out)}</td>
+        <td>${esc(n.detail || n.act)}</td>
+      </tr>`).join('');
+    const subSteps = sc.nodes.map(nid => RAW.playSteps.find(s => s.node === nid) || { node: nid, edges: [], cue: nid });
+    const cur = state.subStep >= 0 ? subSteps[state.subStep] : null;
+    const activeNodeId = cur ? cur.node : (sc.nodes.includes(state.drawerNodeId) ? state.drawerNodeId : sc.nodes[0]);
+    return `
+      <div class="pill-tabs"><div class="pill-group">${tabs}</div></div>
+      <div class="stage-shell">
+        <div class="stage-card">
+          <div class="stage-canvas">${buildFlowSvg(subNodes, subEdges, [], 'subSvg')}</div>
+          <div class="stage-bar">
+            <div class="stage-controls">
+              <button type="button" class="ctrl primary ${state.subPlaying ? 'playing' : ''}" data-act="sub-play">${state.subPlaying ? '⏸ 暂停' : '▶ 播放'}</button>
+              <button type="button" class="ctrl" data-act="sub-prev">‹ 上一步</button>
+              <button type="button" class="ctrl" data-act="sub-next">下一步 ›</button>
+              <button type="button" class="ctrl" data-act="sub-reset">全图</button>
+              <button type="button" class="ctrl ${state.drawerOpen ? 'active-toggle' : ''}" data-act="toggle-drawer">${state.drawerOpen ? '收起说明栏' : '☰ 节点说明栏'}</button>
+            </div>
+            <div class="stage-step-text">${cur ? esc(cur.cue) : '点击「播放」或任意节点查看上下游与机制说明。'}</div>
+            <div class="stage-progress">${state.subStep < 0 ? '全图' : `${state.subStep + 1} / ${subSteps.length}`}</div>
+          </div>
+        </div>
+        ${renderDrawerHtml(activeNodeId)}
+      </div>
+      <div class="clean-table-wrap">
+        <table class="clean-tbl"><thead><tr><th>模块（点击行展开侧边栏）</th><th>输入 → 输出</th><th>核心机制与落地动作</th></tr></thead><tbody>${rows}</tbody></table>
+      </div>`;
+  }
+
+  function renderPrinciples() {
+    const pages = RAW.atlasPages || [];
+    const idx = Math.max(0, Math.min(pages.length - 1, state.atlasPage));
+    const pg = pages[idx];
+    if (!pg) return `<div class="atlas-sheet"><p>暂无精读图表数据。</p></div>`;
+
+    const dots = pages.map((p, i) =>
+      `<button type="button" class="atlas-dot ${i === idx ? 'active' : ''}" data-apage="${i}">${String(i + 1).padStart(2, '0')} ${esc(p.tabLabel)}</button>`
+    ).join('');
+
+    const kpiHtml = (pg.kpis && pg.kpis.length) ? `
+      <div class="at-kpi-strip">${pg.kpis.map((k, i) => `
+        <div class="at-kpi ${i % 2 === 1 ? 'c2' : ''}">
+          <small>${esc(k.label)}</small>
+          <strong>${esc(k.val)}</strong>
+          <span>${esc(k.sub || '')}</span>
+        </div>`).join('')}</div>` : '';
+
+    const chartHtml = pg.canvasChart ? `
+      <div class="at-canvas-card">
+        <div class="at-canvas-head">
+          <strong>${esc(pg.canvasChart.title)}</strong>
+          <span>${esc(pg.canvasChart.hint || '悬停或点击图表元素查看深度解析')}</span>
+        </div>
+        <div class="at-stage-wrap ${pg.canvasChart.tall ? 'h390' : ''}">
+          <canvas id="atlasLiveCanvas" data-kind="${esc(pg.canvasChart.type)}"></canvas>
+          <div id="atlasCanvasTip" class="at-tip"></div>
+        </div>
+        <div id="atlasInspectBar" class="at-inspect-bar"><strong>图表精读提示：</strong>${esc(pg.canvasChart.defaultNote || '将鼠标移至或点击上方图表节点，查看对应的底层逻辑、参数依据与实操边界。')}</div>
+      </div>` : '';
+
+    const takeawaysHtml = (pg.takeaways && pg.takeaways.length) ? `
+      <div class="atlas-grid-3">${pg.takeaways.map((t, i) => `
+        <div class="atlas-box ${i === 1 ? 'hl' : ''}">
+          <small>${esc(t.tag)}</small>
+          <h4>${esc(t.title)}</h4>
+          <p>${esc(t.body)}</p>
+        </div>`).join('')}</div>` : '';
+
+    const bannerHtml = pg.banner ? `<div class="atlas-banner"><b>${esc(pg.banner.label)}：</b>${esc(pg.banner.text)}</div>` : '';
+
+    return `
+      <div class="atlas-nav">
+        <div class="atlas-dots">${dots}</div>
+        <div class="stage-controls">
+          <button type="button" class="ctrl" data-act="atlas-prev" ${idx === 0 ? 'disabled' : ''}>‹ 上一页</button>
+          <button type="button" class="ctrl primary" data-act="atlas-next" ${idx === pages.length - 1 ? 'disabled' : ''}>下一页 ›</button>
+        </div>
+      </div>
+      <article class="atlas-sheet">
+        <header>
+          <div class="atlas-eyebrow">${esc(pg.eyebrow)}</div>
+          <h2 class="atlas-title">${esc(pg.title)}</h2>
+          <p class="atlas-sub">${esc(pg.sub)}</p>
+        </header>
+        ${kpiHtml}
+        ${chartHtml}
+        ${takeawaysHtml}
+        ${bannerHtml}
+        <footer class="atlas-foot">
+          <span>${esc(pg.source)}</span>
+          <span class="pg-num">${String(idx + 1).padStart(2, '0')} / ${String(pages.length).padStart(2, '0')}</span>
+        </footer>
+      </article>`;
+  }
+
+  function buildSalesFunnelSvg(c) {
+    const s = curStyle();
+    const widths = [340, 280, 220, 160];
+    const defaultTiers = [
+      { id: 'L1', name: 'L1 曝光触达', sub: '广谱泛流量 / 公域破圈' },
+      { id: 'L2', name: 'L2 兴趣种草', sub: '趋势 / 痛点共鸣' },
+      { id: 'L3', name: 'L3 信任决策', sub: '方法 / 案例判断' },
+      { id: 'L4', name: 'L4 咨询承接', sub: 'Calling / 留资' },
+    ];
+    const srcTiers = (Array.isArray(c.funnelTiers) && c.funnelTiers.length === 4) ? c.funnelTiers : defaultTiers;
+    const tiers = srcTiers.map((t, i) => ({ ...t, w: widths[i] || 160 }));
+    const activeIdx = Math.max(0, Math.min(3, c.funnelTier ?? 0));
+    const rows = tiers.map((t, i) => {
+      const y = 12 + i * 52;
+      const x1 = (400 - t.w) / 2;
+      const nw = i < tiers.length - 1 ? tiers[i + 1].w : t.w - 30;
+      const x2 = (400 - nw) / 2;
+      const pts = `${x1},${y} ${x1 + t.w},${y} ${x2 + nw},${y + 42} ${x2},${y + 42}`;
+      const isOn = i === activeIdx;
+      const fill = isOn ? s.accent : (s.dark ? '#253040' : '#e6e8e4');
+      const txtColor = isOn ? '#ffffff' : s.ink;
+      const subColor = isOn ? 'rgba(255,255,255,.88)' : s.muted;
+      const pin = isOn ? `<circle cx="${x1 - 14}" cy="${y + 21}" r="5" fill="${s.accent}"/><line x1="${x1 - 8}" y1="${y + 21}" x2="${x1 - 2}" y2="${y + 21}" stroke="${s.accent}" stroke-width="2"/>` : '';
+      return `
+        <g data-ftier="${i}" style="cursor:pointer" role="button" tabindex="0">
+          ${pin}
+          <polygon points="${pts}" fill="${fill}"/>
+          <text x="200" y="${y + 19}" text-anchor="middle" font-size="13" font-weight="800" fill="${txtColor}">${esc(t.name)}${isOn ? '  ◀ 本篇层级' : ''}</text>
+          <text x="200" y="${y + 34}" text-anchor="middle" font-size="10.5" fill="${subColor}">${esc(t.sub)}</text>
+        </g>`;
+    }).join('');
+    return `<svg viewBox="0 0 400 226" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:auto">${rows}</svg>`;
+  }
+
+  function buildWaveCurveSvg(c) {
+    const s = curStyle();
+    const axisColor = s.ink;
+    const curveColor = s.ink;
+    const wl = Object.assign({
+      yAxis: 'Y 账号自然流量',
+      xAxis: 'X 时间 / 持续发布',
+      A: 'A 趋势 / 泛干货',
+      B1: 'B 营销承接',
+      drop: '自然回落',
+      A2: '继续解答需求',
+      B2: 'B 再次承接',
+      S: '搜索长尾回访',
+    }, c.waveLabels || {});
+    const ptMap = {
+      A: { x: 126, y: 154 },
+      B1: { x: 215, y: 92 },
+      A2: { x: 374, y: 132 },
+      B2: { x: 448, y: 80 },
+      S: { x: 240, y: 192 },
+    };
+    const activePt = ptMap[c.wavePoint] || ptMap.A;
+    return `
+    <svg viewBox="0 0 540 245" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:auto">
+      <defs>
+        <marker id="wArr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="${axisColor}"/></marker>
+        <marker id="wRed" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="${s.accent}"/></marker>
+        <marker id="wBlue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#2563eb"/></marker>
+      </defs>
+      <line x1="34" y1="208" x2="34" y2="28" stroke="${axisColor}" stroke-width="2" marker-end="url(#wArr)"/>
+      <line x1="34" y1="208" x2="518" y2="208" stroke="${axisColor}" stroke-width="2" marker-end="url(#wArr)"/>
+      <text x="30" y="18" font-size="12.5" font-weight="800" fill="${s.ink}">${esc(wl.yAxis)}</text>
+      <text x="518" y="232" text-anchor="end" font-size="12" font-weight="700" fill="${s.ink}">${esc(wl.xAxis)}</text>
+      <text x="26" y="226" font-size="12" font-weight="700" fill="${s.muted}">0</text>
+      <path d="M 36 186 C 95 180, 145 92, 215 92 C 275 92, 286 168, 336 168 C 380 168, 405 80, 448 80 C 482 80, 496 144, 514 150"
+            fill="none" stroke="${curveColor}" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M 222 92 Q 250 86, 274 82" fill="none" stroke="${s.accent}" stroke-width="2" stroke-dasharray="3 4"/>
+      <path d="M 36 198 Q 140 184, 240 192 T 512 194" fill="none" stroke="#e59a24" stroke-width="2.2" stroke-dasharray="3 5"/>
+      <g data-wpt="S" style="cursor:pointer" role="button" tabindex="0">
+        <circle cx="240" cy="192" r="16" fill="transparent"/>
+        <circle cx="240" cy="192" r="5" fill="#e59a24"/>
+        <text x="194" y="180" font-size="11" font-weight="700" fill="#c98216">${esc(wl.S)}</text>
+      </g>
+      <g data-wpt="A" style="cursor:pointer" role="button" tabindex="0">
+        <circle cx="126" cy="154" r="16" fill="transparent"/>
+        <circle cx="126" cy="154" r="5.5" fill="#2563eb"/>
+        <text x="48" y="128" font-size="12" font-weight="700" fill="${s.ink}">${esc(wl.A)}</text>
+        <line x1="102" y1="133" x2="119" y2="147" stroke="#2563eb" stroke-width="1.6" marker-end="url(#wBlue)"/>
+      </g>
+      <g data-wpt="B1" style="cursor:pointer" role="button" tabindex="0">
+        <circle cx="215" cy="92" r="16" fill="transparent"/>
+        <circle cx="215" cy="92" r="5.5" fill="${s.accent}"/>
+        <text x="174" y="54" font-size="12.5" font-weight="800" fill="${s.ink}">${esc(wl.B1)}</text>
+        <line x1="202" y1="60" x2="211" y2="82" stroke="${s.accent}" stroke-width="1.6" marker-end="url(#wRed)"/>
+      </g>
+      <text x="278" y="126" font-size="11" font-weight="700" fill="${s.muted}">${esc(wl.drop)}</text>
+      <g data-wpt="A2" style="cursor:pointer" role="button" tabindex="0">
+        <circle cx="374" cy="132" r="16" fill="transparent"/>
+        <circle cx="374" cy="132" r="5" fill="#2563eb"/>
+        <text x="322" y="102" font-size="11.5" font-weight="700" fill="${s.ink}">${esc(wl.A2)}</text>
+      </g>
+      <g data-wpt="B2" style="cursor:pointer" role="button" tabindex="0">
+        <circle cx="448" cy="80" r="16" fill="transparent"/>
+        <circle cx="448" cy="80" r="5" fill="${s.accent}"/>
+        <text x="418" y="48" font-size="12" font-weight="800" fill="${s.ink}">${esc(wl.B2)}</text>
+      </g>
+      <circle cx="${activePt.x}" cy="${activePt.y}" r="13" fill="none" stroke="${s.accent}" stroke-width="2.2" stroke-dasharray="4 3" style="pointer-events:none"/>
+      <circle cx="${activePt.x}" cy="${activePt.y}" r="7" fill="${s.accent}" stroke="#ffffff" stroke-width="2" style="pointer-events:none"/>
+    </svg>`;
+  }
+
+  function renderSpoken() {
+    const c = liveSpoken[state.spokenIdx] || liveSpoken[0];
+    if (!c) return `<div class="deck-board"><p>暂无口播十字段数据。</p></div>`;
+    const cardTabs = liveSpoken.map((x, i) =>
+      `<button type="button" data-spoken="${i}" class="${i === state.spokenIdx ? 'active' : ''}">${esc(x.tab)}</button>`
+    ).join('');
+    const viewTabs = `
+      <button type="button" data-spview="board" class="${state.spokenView === 'board' ? 'active' : ''}">客户演示图板</button>
+      <button type="button" data-spview="edit" class="${state.spokenView === 'edit' ? 'active' : ''}">十字段编辑</button>
+      <button type="button" data-act="copy-spoken">复制完整口播</button>`;
+
+    const f = k => getField(c, k).text;
+    const f08CleanLen = f('f08').replace(/\s+/g, '').length;
+    const estSec = Math.max(1, Math.round(f08CleanLen / 4.2));
+
+    if (state.spokenView === 'board') {
+      return `
+        <div class="pill-tabs">
+          <div class="pill-group">${cardTabs}</div>
+          <div class="pill-group">${viewTabs}</div>
+        </div>
+        <article class="deck-board">
+          <header class="deck-head">
+            <h2>${esc(c.title)}</h2>
+            <span class="type-chip">${esc(c.typeTag)}</span>
+          </header>
+
+          <div class="deck-two">
+            <section class="deck-panel">
+              <div class="deck-panel-title">销售漏斗层级定位<span>点击层级可现场切换</span></div>
+              ${buildSalesFunnelSvg(c)}
+              <p class="deck-panel-note">${esc(c.funnelReason)}</p>
+            </section>
+            <section class="deck-panel">
+              <div class="deck-panel-title">账号发布节奏与波浪点位<span>${esc(({ A: 'A 拉升点', B1: 'B1 营销承接波峰', A2: 'A2 持续解答点', B2: 'B2 再次承接波峰', S: 'S 搜索长尾回访' })[c.wavePoint] || 'A 拉升点')} · 可点击切换</span></div>
+              ${buildWaveCurveSvg(c)}
+              <p class="deck-panel-note">${esc(c.waveLabel)}</p>
+            </section>
+          </div>
+
+          <div class="deck-script-strip">
+            <div class="ds-cell"><small>04/05 封面主副标题</small><p>${esc(f('f04'))} · ${esc(f('f05'))}</p></div>
+            <div class="ds-cell"><small>06 黄金开场 0–3s</small><p>${esc(f('f06'))}</p></div>
+            <div class="ds-cell"><small>07 营销钩子 3–8s</small><p>${esc(f('f07'))}</p></div>
+            <div class="ds-cell"><small>09 互动收口 / Calling</small><p>${esc(f('f09'))}</p></div>
+          </div>
+
+          <section class="script-full-box">
+            <div class="deck-panel-title">08 完整口播正文（可直接提词 · 编辑表实时同步）<span>${f08CleanLen} 字 · 约 ${estSec} 秒</span></div>
+            <div class="script-full-body">${esc(f('f08'))}</div>
+            <div class="script-full-pin"><b>10 置顶评论速查：</b>${esc(f('f10'))}</div>
+          </section>
+
+          <footer class="deck-foot">
+            <span>${esc(c.callout)}</span>
+            <span>${esc(c.source)}</span>
+          </footer>
+        </article>`;
+    }
+
+    const groupsMeta = [
+      { id: 'g1', title: '客户价值与选题', range: '01–02' },
+      { id: 'g2', title: '营销表达转化',   range: '03–07' },
+      { id: 'g3', title: '内容兑现与承接', range: '08–10' },
+    ];
+    const rows = groupsMeta.map(g => {
+      const gFields = c.fields.filter(x => x.group === g.id);
+      return `<tr class="grp"><td colspan="2">${esc(g.title)}<small>${esc(g.range)}</small></td></tr>` +
+        gFields.map(x => `
+          <tr>
+            <td class="sp-field">${esc(x.label)}<span class="sp-ref">${esc(x.ref || '')}</span></td>
+            <td><div class="sp-edit" contenteditable="true" data-fkey="${x.key}" spellcheck="false">${esc(x.text)}</div></td>
+          </tr>`).join('');
+    }).join('');
+
+    return `
+      <div class="pill-tabs">
+        <div class="pill-group">${cardTabs}</div>
+        <div class="pill-group">${viewTabs}<button type="button" data-act="reset-spoken">重置原稿</button></div>
+      </div>
+      <article class="sp-card">
+        <table class="sp-table">
+          <thead><tr><th>字段与事实绑定</th><th>口播内容（点击直接修改，切回「客户演示图板」自动同步）</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </article>`;
+  }
+
+  
+  let atlasRaf = 0;
+  function stopAtlasCanvas() {
+    if (atlasRaf && typeof cancelAnimationFrame === 'function') {
+      cancelAnimationFrame(atlasRaf);
+    }
+    atlasRaf = 0;
+  }
+
+  function initAtlasCanvas() {
+    stopAtlasCanvas();
+    if (typeof document === 'undefined') return;
+    const canvas = document.getElementById('atlasLiveCanvas');
+    const tip = document.getElementById('atlasCanvasTip');
+    const inspectBar = document.getElementById('atlasInspectBar');
+    if (!canvas || typeof canvas.getContext !== 'function') return;
+    const pages = RAW.atlasPages || [];
+    const pg = pages[Math.max(0, Math.min(pages.length - 1, state.atlasPage))];
+    if (!pg || !pg.canvasChart) return;
+    const cfg = pg.canvasChart;
+    const s = curStyle();
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const dpr = Math.min((typeof window !== 'undefined' && window.devicePixelRatio) || 1, 2);
+    const rect = typeof canvas.getBoundingClientRect === 'function' ? canvas.getBoundingClientRect() : { width: 780, height: 360 };
+    const W = Math.max(320, rect.width || 780);
+    const H = Math.max(280, rect.height || 360);
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    let mouse = { x: -999, y: -999 };
+    let selectedIdx = -1;
+    const nowFn = () => (typeof performance !== 'undefined' && performance.now ? performance.now() : Date.now());
+    let t0 = nowFn();
+    let hitZones = [];
+
+    const onMove = (e) => {
+      const r = canvas.getBoundingClientRect();
+      mouse.x = e.clientX - r.left;
+      mouse.y = e.clientY - r.top;
+    };
+    const onLeave = () => { mouse.x = -999; mouse.y = -999; if (tip) tip.classList.remove('show'); };
+    const onClick = (e) => {
+      const r = canvas.getBoundingClientRect();
+      const cx = e.clientX - r.left, cy = e.clientY - r.top;
+      for (const z of hitZones) {
+        if (cx >= z.x && cx <= z.x + z.w && cy >= z.y && cy <= z.y + z.h) {
+          selectedIdx = z.idx;
+          if (inspectBar) inspectBar.innerHTML = z.detail || z.text;
+          break;
+        }
+      }
+    };
+    canvas.onmousemove = onMove;
+    canvas.onmouseleave = onLeave;
+    canvas.onclick = onClick;
+
+    function rRect(x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function drawLupiGrid() {
+      ctx.strokeStyle = s.line;
+      ctx.lineWidth = 0.6;
+      for (let gx = 48; gx < W; gx += 64) {
+        ctx.beginPath(); ctx.moveTo(gx, 16); ctx.lineTo(gx, H - 16); ctx.stroke();
+      }
+      for (let gy = 48; gy < H; gy += 56) {
+        ctx.beginPath(); ctx.moveTo(16, gy); ctx.lineTo(W - 16, gy); ctx.stroke();
+      }
+    }
+
+    function draw(now) {
+      const elapsed = Math.max(0, (now - t0) / 1000);
+      const ease = Math.min(1, 1 - Math.pow(1 - Math.min(1, elapsed / 0.8), 3));
+      ctx.clearRect(0, 0, W, H);
+      drawLupiGrid();
+      hitZones = [];
+
+      if (cfg.type === 'slope_dumbbell') {
+        // 1. Lupi Editorial Dumbbell / Slope Comparison Chart
+        const items = cfg.items || [];
+        const padL = Math.min(168, W * 0.28), padR = Math.min(138, W * 0.22), padT = 46, padB = 24;
+        const plotW = Math.max(120, W - padL - padR);
+        const rowH = (H - padT - padB) / Math.max(1, items.length);
+
+        // Axis header labels (data-driven with topic-agnostic defaults)
+        const leftLegend = cfg.leftLegend || '● 方案 A（推荐端）';
+        const rightLegend = cfg.rightLegend || '方案 B（对照端）●';
+        const oldPrefix = cfg.oldPrefix || '对照';
+        const newPrefix = cfg.newPrefix || '推荐';
+        ctx.font = '700 11.5px sans-serif';
+        ctx.fillStyle = s.accent; ctx.textAlign = 'left';
+        ctx.fillText(leftLegend, padL, 24);
+        ctx.fillStyle = s.muted; ctx.textAlign = 'right';
+        ctx.fillText(rightLegend, padL + plotW, 24);
+
+        // Baseline rails
+        ctx.strokeStyle = s.line; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(padL, 34); ctx.lineTo(padL + plotW, 34); ctx.stroke();
+
+        items.forEach((it, i) => {
+          const cy = padT + i * rowH + rowH * 0.5;
+          const xNew = padL + plotW * (it.newPct / 100);
+          const xOld = padL + plotW * (it.oldPct / 100);
+          const curOld = xNew + (xOld - xNew) * ease;
+          const hover = mouse.y >= cy - rowH * 0.42 && mouse.y <= cy + rowH * 0.42 && mouse.x >= 16 && mouse.x <= W - 16;
+
+          if (hover || selectedIdx === i) {
+            ctx.fillStyle = s.soft;
+            rRect(14, cy - rowH * 0.42, W - 28, rowH * 0.84, 8); ctx.fill();
+          }
+
+          // Row label
+          ctx.fillStyle = s.ink; ctx.font = '700 12.5px sans-serif'; ctx.textAlign = 'right';
+          ctx.fillText(it.label, padL - 16, cy + 4);
+
+          // Connecting gradient ribbon
+          const grad = ctx.createLinearGradient(xNew, cy, curOld, cy);
+          grad.addColorStop(0, s.accent);
+          grad.addColorStop(1, s.muted);
+          ctx.strokeStyle = grad; ctx.lineWidth = hover ? 6 : 4;
+          ctx.beginPath(); ctx.moveTo(xNew, cy); ctx.lineTo(curOld, cy); ctx.stroke();
+
+          // Left dot (New)
+          ctx.fillStyle = s.accent;
+          ctx.beginPath(); ctx.arc(xNew, cy, hover ? 8 : 6.5, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = s.accent; ctx.font = '700 11px sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText(it.newVal, xNew, cy - 12);
+
+          // Right dot (Old)
+          ctx.fillStyle = s.muted;
+          ctx.beginPath(); ctx.arc(curOld, cy, hover ? 7 : 5.5, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = s.muted; ctx.font = '600 11px sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText(it.oldVal, curOld, cy + 20);
+
+          // Right-side Delta badge (Glance KPI)
+          const bx = padL + plotW + 14;
+          ctx.fillStyle = hover ? s.accent : s.card;
+          ctx.strokeStyle = s.accent; ctx.lineWidth = 1.2;
+          rRect(bx, cy - 13, padR - 26, 26, 13); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = hover ? '#fff' : s.accent;
+          ctx.font = '800 11px sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText(it.delta, bx + (padR - 26) / 2, cy + 4);
+
+          hitZones.push({
+            idx: i, x: 14, y: cy - rowH * 0.42, w: W - 28, h: rowH * 0.84,
+            text: `<b>${it.label}</b><br/>${oldPrefix}：${it.oldVal} → ${newPrefix}：${it.newVal}`,
+            detail: `<strong>${it.label}（${it.delta}）：</strong>${oldPrefix}为「${it.oldVal}」，${newPrefix}收敛为「${it.newVal}」。核验依据：${it.note}`
+          });
+        });
+
+      } else if (cfg.type === 'ribbon_pipeline') {
+        // 2. Animated Ribbon Pipeline & Dual Feedback Loop Chart
+        const steps = cfg.steps || [];
+        const n = steps.length;
+        const padX = 24, gap = W < 500 ? 8 : 16;
+        const bw = (W - padX * 2 - gap * (n - 1)) / n;
+        const bh = 96;
+        const topY = 58;
+        const centers = steps.map((_, i) => padX + i * (bw + gap) + bw / 2);
+
+        // Flowing translucent ribbon behind steps
+        ctx.strokeStyle = s.accent2 + '33';
+        ctx.lineWidth = 18;
+        ctx.beginPath(); ctx.moveTo(centers[0], topY + bh / 2); ctx.lineTo(centers[n - 1], topY + bh / 2); ctx.stroke();
+
+        // Forward animated stream particles
+        for (let p = 0; p < 5; p++) {
+          const prog = (elapsed * 0.28 + p * 0.2) % 1;
+          const px = centers[0] + (centers[n - 1] - centers[0]) * prog;
+          ctx.fillStyle = s.accent2;
+          ctx.beginPath(); ctx.arc(px, topY + bh / 2, 3.8, 0, Math.PI * 2); ctx.fill();
+        }
+
+        // Dual Feedback Arcs below (Loop A: 05->01/03 文案配音局部回溯; Loop B: 05->02/04 画面动效局部回溯)
+        const yBot = topY + bh;
+        const loop1Y = H - 92;
+        const loop2Y = H - 40;
+
+        const lastIdx = Math.max(0, n - 1);
+        const midIdx = Math.min(1, lastIdx);
+        if (n >= 2) {
+          // Inner feedback loop (teal)
+          ctx.strokeStyle = s.accent2; ctx.lineWidth = 2; ctx.setLineDash([5, 4]);
+          ctx.beginPath();
+          ctx.moveTo(centers[lastIdx] - 10, yBot);
+          ctx.bezierCurveTo(centers[lastIdx] - 10, loop1Y, centers[midIdx], loop1Y, centers[midIdx], yBot);
+          ctx.stroke();
+
+          // Outer feedback loop (crimson)
+          ctx.strokeStyle = s.accent; ctx.lineWidth = 2.2; ctx.setLineDash([6, 4]);
+          ctx.beginPath();
+          ctx.moveTo(centers[lastIdx] + 10, yBot);
+          ctx.bezierCurveTo(centers[lastIdx] + 10, loop2Y, centers[0], loop2Y, centers[0], yBot);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          // Animated return pulses
+          const rp1 = (elapsed * 0.35) % 1;
+          const rx1 = centers[lastIdx] - 10 + (centers[midIdx] - (centers[lastIdx] - 10)) * rp1;
+          const ry1 = yBot + Math.sin(rp1 * Math.PI) * (loop1Y - yBot) * 0.76;
+          ctx.fillStyle = s.accent2; ctx.beginPath(); ctx.arc(rx1, ry1, 4.5, 0, Math.PI * 2); ctx.fill();
+
+          const rp2 = (elapsed * 0.26 + 0.5) % 1;
+          const rx2 = centers[lastIdx] + 10 + (centers[0] - (centers[lastIdx] + 10)) * rp2;
+          const ry2 = yBot + Math.sin(rp2 * Math.PI) * (loop2Y - yBot) * 0.76;
+          ctx.fillStyle = s.accent; ctx.beginPath(); ctx.arc(rx2, ry2, 4.5, 0, Math.PI * 2); ctx.fill();
+
+          // Feedback loop labels (data-driven)
+          ctx.font = '700 11px sans-serif'; ctx.textAlign = 'center';
+          ctx.fillStyle = s.accent2; ctx.fillText(cfg.loopA || '↺ 支路 A：中段环节定向回溯重跑', (centers[midIdx] + centers[lastIdx]) / 2, loop1Y - 12);
+          ctx.fillStyle = s.accent; ctx.fillText(cfg.loopB || '↺ 支路 B：上游源头定向回溯重跑', (centers[0] + centers[lastIdx]) / 2, loop2Y - 10);
+        }
+
+        // Draw 5 step cards
+        steps.forEach((st, i) => {
+          const bx = padX + i * (bw + gap), by = topY;
+          const hover = mouse.x >= bx && mouse.x <= bx + bw && mouse.y >= by && mouse.y <= by + bh;
+          const active = hover || selectedIdx === i;
+          ctx.fillStyle = active ? s.ink : s.card;
+          ctx.strokeStyle = active ? s.accent : s.line;
+          ctx.lineWidth = active ? 2.2 : 1.3;
+          rRect(bx, by, bw, bh, 10); ctx.fill(); ctx.stroke();
+
+          ctx.fillStyle = i % 2 === 0 ? s.accent : s.accent2;
+          rRect(bx, by, bw, 5, 3); ctx.fill();
+
+          ctx.fillStyle = active ? s.bg : s.accent;
+          ctx.font = '800 12px sans-serif'; ctx.textAlign = 'left';
+          ctx.fillText('STEP 0' + (i + 1), bx + 10, by + 24);
+          ctx.fillStyle = active ? s.bg : s.ink;
+          ctx.font = '800 13px sans-serif';
+          ctx.fillText(st.short, bx + 10, by + 46);
+          ctx.fillStyle = active ? s.bg : s.muted;
+          ctx.font = '400 10.5px sans-serif';
+          ctx.fillText(st.sub, bx + 10, by + 66);
+
+          // Deliverable pill inside card
+          ctx.fillStyle = active ? 'rgba(255,255,255,.16)' : s.soft;
+          rRect(bx + 8, by + 74, bw - 16, 16, 4); ctx.fill();
+          ctx.fillStyle = active ? s.bg : s.ink2;
+          ctx.font = '600 9.5px sans-serif';
+          ctx.fillText('✓ ' + st.deliver.slice(0, 9), bx + 12, by + 85);
+
+          hitZones.push({
+            idx: i, x: bx, y: by, w: bw, h: bh,
+            text: `<b>0${i + 1} ${st.short}</b><br/>交付：${st.deliver}`,
+            detail: `<strong>STEP 0${i + 1} · ${st.short}：</strong>产出「${st.deliver}」。失真红线：${st.risk}`
+          });
+        });
+
+      } else if (cfg.type === 'fault_topology') {
+        // 3. Six-Node Orbital Fault-Routing Topology with 3 Outer Diagnostic Zones
+        const nodes = cfg.nodes || [];
+        const cx = W / 2, cy = H / 2 + 4;
+        const rx = Math.min(W * 0.34, 245), ry = Math.min(H * 0.34, 122);
+
+        // Outer diagnostic ring halo
+        ctx.strokeStyle = s.line; ctx.lineWidth = 1.2; ctx.setLineDash([4, 4]);
+        ctx.beginPath(); ctx.ellipse(cx, cy, rx + 24, ry + 20, 0, 0, Math.PI * 2); ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Main orbital ring
+        ctx.strokeStyle = s.accent2 + '88'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); ctx.stroke();
+
+        // Radial spokes from hub to each node
+        const nodePos = nodes.map((nd, i) => {
+          const a = -Math.PI / 2 + (i * Math.PI * 2) / nodes.length;
+          return { x: cx + Math.cos(a) * rx, y: cy + Math.sin(a) * ry, a, nd };
+        });
+
+        nodePos.forEach((np, i) => {
+          const hover = Math.hypot(mouse.x - np.x, mouse.y - np.y) < 58;
+          const active = hover || selectedIdx === i;
+          ctx.strokeStyle = active ? s.accent : s.line;
+          ctx.lineWidth = active ? 2.6 : 1.1;
+          ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(np.x, np.y); ctx.stroke();
+          if (active) {
+            const sp = (elapsed * 1.4) % 1;
+            const px = np.x + (cx - np.x) * sp, py = np.y + (cy - np.y) * sp;
+            ctx.fillStyle = s.accent; ctx.beginPath(); ctx.arc(px, py, 4.5, 0, Math.PI * 2); ctx.fill();
+          }
+        });
+
+        // 3 orbiting signal pulses
+        for (let k = 0; k < 3; k++) {
+          const ang = elapsed * 0.55 + (k * Math.PI * 2) / 3;
+          ctx.fillStyle = k === 0 ? s.accent : s.accent2;
+          ctx.beginPath(); ctx.arc(cx + Math.cos(ang) * rx, cy + Math.sin(ang) * ry, 4.5, 0, Math.PI * 2); ctx.fill();
+        }
+
+        // Center Obsidian Hub
+        ctx.fillStyle = s.ink;
+        ctx.beginPath(); ctx.arc(cx, cy, 48, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = s.accent; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.arc(cx, cy, 54, elapsed * 0.4, elapsed * 0.4 + Math.PI * 1.3); ctx.stroke();
+        ctx.fillStyle = s.bg; ctx.font = '800 13.5px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(cfg.hubTitle || '核心引擎', cx, cy - 2);
+        ctx.font = '600 9.5px sans-serif'; ctx.globalAlpha = 0.72;
+        ctx.fillText(cfg.hubSub || 'CORE SYSTEM', cx, cy + 15); ctx.globalAlpha = 1;
+
+        // Draw 6 node cards
+        const bw = W < 460 ? 94 : 124, bh = 46;
+        nodePos.forEach((np, i) => {
+          const bx = np.x - bw / 2, by = np.y - bh / 2;
+          const hover = mouse.x >= bx && mouse.x <= bx + bw && mouse.y >= by && mouse.y <= by + bh;
+          const active = hover || selectedIdx === i;
+          ctx.fillStyle = active ? s.ink : s.card;
+          ctx.strokeStyle = active ? s.accent : (i % 2 === 0 ? s.accent2 : s.accent);
+          ctx.lineWidth = active ? 2.4 : 1.5;
+          rRect(bx, by, bw, bh, 9); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = active ? s.bg : s.ink;
+          ctx.font = '700 12px sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText(np.nd.title, np.x, np.y - 3);
+          ctx.fillStyle = active ? s.bg : s.muted;
+          ctx.font = '400 10.5px sans-serif';
+          ctx.fillText(np.nd.sub, np.x, np.y + 13);
+          hitZones.push({
+            idx: i, x: bx, y: by, w: bw, h: bh,
+            text: `<b>${np.nd.title}</b><br/>${np.nd.diag}`,
+            detail: `<strong>${np.nd.title} · 故障定向诊断：</strong>${np.nd.diag}`
+          });
+        });
+
+      } else if (cfg.type === 'quadrant_matrix') {
+        // 4. 2D Decision Quadrant & Deployment Routing Matrix
+        const padL = 56, padR = 26, padT = 32, padB = 46;
+        const pw = W - padL - padR, ph = H - padT - padB;
+        const midX = padL + pw / 2, midY = padT + ph / 2;
+
+        // 4 Quadrant background tints (data-driven)
+        const defQuads = [
+          { title: '高潜过渡区', sub: '条件补齐即可切入' },
+          { title: '★ 核心甜点区（推荐）', sub: '投入产出比最优区域' },
+          { title: '常规保持区', sub: '维持现有成熟路径' },
+          { title: '辅助增强区', sub: '局部试点验证收益' }
+        ];
+        const srcQuads = (Array.isArray(cfg.quads) && cfg.quads.length === 4) ? cfg.quads : defQuads;
+        const quads = [
+          { x: padL, y: padT, title: srcQuads[0].title, sub: srcQuads[0].sub, fill: s.accent2 + '14', col: s.accent2 },
+          { x: midX, y: padT, title: srcQuads[1].title, sub: srcQuads[1].sub, fill: s.accent + '1A', col: s.accent },
+          { x: padL, y: midY, title: srcQuads[2].title, sub: srcQuads[2].sub, fill: s.soft, col: s.muted },
+          { x: midX, y: midY, title: srcQuads[3].title, sub: srcQuads[3].sub, fill: s.soft, col: s.ink2 }
+        ];
+        quads.forEach(q => {
+          ctx.fillStyle = q.fill;
+          ctx.fillRect(q.x, q.y, pw / 2, ph / 2);
+          ctx.fillStyle = q.col; ctx.font = '800 12px sans-serif'; ctx.textAlign = 'left';
+          ctx.fillText(q.title, q.x + 12, q.y + 22);
+          ctx.fillStyle = s.muted; ctx.font = '400 10.5px sans-serif';
+          ctx.fillText(q.sub, q.x + 12, q.y + 38);
+        });
+
+        // Crosshair axes
+        ctx.strokeStyle = s.ink; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(padL, midY); ctx.lineTo(padL + pw, midY); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(midX, padT); ctx.lineTo(midX, padT + ph); ctx.stroke();
+
+        // Axis labels (data-driven)
+        ctx.fillStyle = s.ink; ctx.font = '700 11.5px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(cfg.xAxisLabel || '← 低条件      横轴核心评估维度      高条件 →', padL + pw / 2, H - 14);
+        ctx.save(); ctx.translate(18, padT + ph / 2); ctx.rotate(-Math.PI / 2);
+        ctx.fillText(cfg.yAxisLabel || '← 基础层级    纵轴核心价值维度    高阶层级 →', 0, 0); ctx.restore();
+
+        // Scenario bubbles
+        (cfg.scenarios || []).forEach((sc, i) => {
+          const sx = padL + pw * (sc.x / 100);
+          const sy = padT + ph * (1 - sc.y / 100);
+          const pulse = 1 + Math.sin(elapsed * 2.5 + i) * 0.08;
+          const r = (sc.primary ? 20 : 15) * ease;
+          const hover = Math.hypot(mouse.x - sx, mouse.y - sy) < r + 10;
+
+          ctx.fillStyle = (sc.primary ? s.accent : s.accent2) + '28';
+          ctx.beginPath(); ctx.arc(sx, sy, r * 1.38 * pulse, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = sc.primary ? s.accent : s.accent2;
+          ctx.beginPath(); ctx.arc(sx, sy, hover ? r + 3 : r, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#fff'; ctx.font = '800 10.5px sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText(sc.code, sx, sy + 4);
+
+          ctx.fillStyle = s.ink; ctx.font = '700 11.5px sans-serif';
+          ctx.fillText(sc.name, sx, sy + r + 15);
+
+          hitZones.push({
+            idx: i, x: sx - 28, y: sy - 28, w: 56, h: 56,
+            text: `<b>${sc.name}</b><br/>推荐：${sc.route}`,
+            detail: `<strong>${sc.name}：</strong>硬件/场景特征「${sc.cond}」→ 推荐路线：${sc.route}`
+          });
+        });
+
+      } else if (cfg.type === 'stack_arch') {
+        // 5. Layered Tech Stack Architecture & Dependency Flow Chart
+        const layers = cfg.layers || [];
+        const padX = 24, padY = 22, gapY = 12;
+        const lh = (H - padY * 2 - gapY * (layers.length - 1)) / Math.max(1, layers.length);
+
+        layers.forEach((ly, li) => {
+          const y = padY + li * (lh + gapY);
+          const labelW = Math.min(118, W * 0.22);
+          // Layer label pill
+          ctx.fillStyle = li === 2 ? s.ink : s.soft;
+          ctx.strokeStyle = s.line; ctx.lineWidth = 1;
+          rRect(padX, y, labelW, lh, 8); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = li === 2 ? s.bg : s.accent;
+          ctx.font = '800 11.5px sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText(ly.tier, padX + labelW / 2, y + lh / 2 - 2);
+          ctx.fillStyle = li === 2 ? s.bg : s.muted;
+          ctx.font = '400 10px sans-serif';
+          ctx.fillText(ly.role, padX + labelW / 2, y + lh / 2 + 13);
+
+          // Component blocks inside layer
+          const comps = ly.items || [];
+          const areaX = padX + labelW + 12;
+          const areaW = W - areaX - padX;
+          const cw = (areaW - 10 * (comps.length - 1)) / Math.max(1, comps.length);
+
+          comps.forEach((cp, ci) => {
+            const cx = areaX + ci * (cw + 10);
+            const hover = mouse.x >= cx && mouse.x <= cx + cw && mouse.y >= y && mouse.y <= y + lh;
+            const gIdx = li * 10 + ci;
+            const active = hover || selectedIdx === gIdx;
+
+            ctx.fillStyle = active ? s.ink : s.card;
+            ctx.strokeStyle = active ? s.accent : (li % 2 === 0 ? s.accent2 : s.accent);
+            ctx.lineWidth = active ? 2.2 : 1.3;
+            rRect(cx, y, cw * ease, lh, 8); ctx.fill(); ctx.stroke();
+
+            // Left accent bar
+            ctx.fillStyle = li % 2 === 0 ? s.accent2 : s.accent;
+            rRect(cx, y, 5, lh, 2); ctx.fill();
+
+            ctx.fillStyle = active ? s.bg : s.ink;
+            ctx.font = '700 12px sans-serif'; ctx.textAlign = 'left';
+            ctx.fillText(cp.name, cx + 12, y + lh * 0.42);
+            ctx.fillStyle = active ? s.bg : s.muted;
+            ctx.font = '400 10.5px sans-serif';
+            ctx.fillText(cp.spec, cx + 12, y + lh * 0.74);
+
+            hitZones.push({
+              idx: gIdx, x: cx, y: y, w: cw, h: lh,
+              text: `<b>${cp.name}</b><br/>${cp.spec}`,
+              detail: `<strong>${cp.name}（${ly.tier}）：</strong>核心任务「${cp.task}」；可核验产物与边界：${cp.evidence}`
+            });
+          });
+        });
+
+      } else if (cfg.type === 'gantt_ramp') {
+        // 6. Four-Phase Gantt Milestone + Rework-Risk Convergence Curve
+        const phases = cfg.phases || [];
+        const padL = 112, padR = 36, padT = 36, padB = 42;
+        const pw = W - padL - padR, ph = H - padT - padB;
+        const rowH = ph / Math.max(1, phases.length);
+
+        // Top legend (data-driven)
+        ctx.font = '700 11px sans-serif'; ctx.textAlign = 'left';
+        ctx.fillStyle = s.accent2; ctx.fillRect(padL, 12, 12, 8); ctx.fillText(cfg.barLegend || '阶段执行进度条', padL + 16, 20);
+        ctx.fillStyle = s.accent; ctx.fillRect(padL + 128, 15, 16, 3); ctx.fillText(cfg.curveLegend || '风险 / 损耗收敛曲线（越低越稳）', padL + 148, 20);
+
+        // Gantt bars
+        phases.forEach((phItem, i) => {
+          const y = padT + i * rowH;
+          const bx = padL + pw * (phItem.start / 100);
+          const bw = pw * (phItem.span / 100) * ease;
+          const bh = Math.min(28, rowH * 0.56);
+          const by = y + (rowH - bh) / 2;
+          const hover = mouse.x >= bx && mouse.x <= bx + Math.max(bw, 40) && mouse.y >= by - 4 && mouse.y <= by + bh + 4;
+          const active = hover || selectedIdx === i;
+
+          ctx.fillStyle = s.ink; ctx.font = '700 12px sans-serif'; ctx.textAlign = 'right';
+          ctx.fillText(phItem.code + ' ' + phItem.short, padL - 12, by + bh / 2 + 4);
+
+          ctx.fillStyle = active ? s.ink : (i % 2 === 0 ? s.accent2 : s.accent);
+          rRect(bx, by, Math.max(18, bw), bh, 6); ctx.fill();
+          ctx.fillStyle = '#fff'; ctx.font = '700 10.5px sans-serif'; ctx.textAlign = 'left';
+          if (bw > 70) ctx.fillText(phItem.deliver, bx + 10, by + bh / 2 + 4);
+
+          hitZones.push({
+            idx: i, x: padL, y: y, w: pw, h: rowH,
+            text: `<b>${phItem.code} ${phItem.short}</b><br/>产物：${phItem.deliver}`,
+            detail: `<strong>${phItem.code} · ${phItem.short}：</strong>动作「${phItem.action}」→ 验收产物：${phItem.deliver}`
+          });
+        });
+
+        // Overlay Risk-Convergence Curve (from top-left 88% risk down to bottom-right 14% risk)
+        ctx.strokeStyle = s.accent; ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        phases.forEach((phItem, i) => {
+          const cx = padL + pw * ((phItem.start + phItem.span / 2) / 100);
+          const cy = padT + ph * (1 - phItem.risk / 100);
+          if (i === 0) ctx.moveTo(cx, cy); else ctx.lineTo(cx, cy);
+        });
+        ctx.stroke();
+        phases.forEach((phItem) => {
+          const cx = padL + pw * ((phItem.start + phItem.span / 2) / 100);
+          const cy = padT + ph * (1 - phItem.risk / 100);
+          ctx.fillStyle = s.card; ctx.strokeStyle = s.accent; ctx.lineWidth = 2.4;
+          ctx.beginPath(); ctx.arc(cx, cy, 5.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        });
+      }
+
+      // Hover tooltip
+      let hit = null;
+      for (const z of hitZones) {
+        if (mouse.x >= z.x && mouse.x <= z.x + z.w && mouse.y >= z.y && mouse.y <= z.y + z.h) { hit = z; break; }
+      }
+      if (tip) {
+        if (hit) {
+          tip.innerHTML = hit.text;
+          tip.style.left = Math.min(W - 245, Math.max(10, mouse.x + 14)) + 'px';
+          tip.style.top = Math.max(10, mouse.y - 46) + 'px';
+          tip.classList.add('show');
+        } else {
+          tip.classList.remove('show');
+        }
+      }
+
+      if (typeof requestAnimationFrame === 'function') {
+        atlasRaf = requestAnimationFrame(draw);
+      }
+    }
+
+    draw(nowFn() + 900);
+    if (typeof requestAnimationFrame === 'function') {
+      t0 = nowFn();
+      atlasRaf = requestAnimationFrame(draw);
+    }
+  }
+
+  function render() {
+    stopAtlasCanvas();
+    applyStyleTokens();
+    renderNav();
+    const inner = document.getElementById('vpInner');
+    if (state.page === 'overview') inner.innerHTML = renderOverview();
+    else if (state.page === 'pipeline') {
+      inner.innerHTML = renderPipeline();
+      applyStepHighlight('pipeSvg', RAW.playSteps, state.step);
+    } else if (state.page === 'subchains') {
+      inner.innerHTML = renderSubchains();
+      const sc = RAW.subchains.find(s => s.id === state.subId) || RAW.subchains[0];
+      const subSteps = sc.nodes.map(nid => RAW.playSteps.find(s => s.node === nid) || { node: nid, edges: [], cue: nid });
+      applyStepHighlight('subSvg', subSteps, state.subStep);
+    } else if (state.page === 'principles') {
+      inner.innerHTML = renderPrinciples();
+      initAtlasCanvas();
+    } else if (state.page === 'spoken') {
+      inner.innerHTML = renderSpoken();
+    }
+  }
+
+  function togglePipePlay() {
+    if (state.playing) { stopPlay(); render(); return; }
+    stopPlay(); state.playing = true;
+    state.step = state.step >= RAW.playSteps.length - 1 ? 0 : (state.step < 0 ? 0 : state.step);
+    state.drawerNodeId = RAW.playSteps[state.step].node;
+    render();
+    state.timer = setInterval(() => {
+      if (state.step >= RAW.playSteps.length - 1) { stopPlay(); render(); return; }
+      state.step += 1;
+      state.drawerNodeId = RAW.playSteps[state.step].node;
+      render();
+    }, 2300);
+  }
+
+  function toggleSubPlay() {
+    const sc = RAW.subchains.find(s => s.id === state.subId) || RAW.subchains[0];
+    if (state.subPlaying) { stopPlay(); render(); return; }
+    stopPlay(); state.subPlaying = true;
+    state.subStep = state.subStep >= sc.nodes.length - 1 ? 0 : (state.subStep < 0 ? 0 : state.subStep);
+    state.drawerNodeId = sc.nodes[state.subStep];
+    render();
+    state.subTimer = setInterval(() => {
+      if (state.subStep >= sc.nodes.length - 1) { stopPlay(); render(); return; }
+      state.subStep += 1;
+      state.drawerNodeId = sc.nodes[state.subStep];
+      render();
+    }, 2200);
+  }
+
+  document.addEventListener('input', e => {
+    const el = e.target.closest('[data-fkey]');
+    if (!el || state.page !== 'spoken') return;
+    const c = liveSpoken[state.spokenIdx];
+    const f = c && c.fields.find(x => x.key === el.dataset.fkey);
+    if (f) f.text = el.innerText.replace(/\r\n/g, '\n');
+  });
+
+  document.addEventListener('click', e => {
+    const vpBtn = e.target.closest('[data-vp]');
+    if (vpBtn && vpBtn.closest('#vpGroup')) {
+      state.vp = vpBtn.dataset.vp; render(); showToast(`画幅切换：${vpBtn.textContent}`); return;
+    }
+    const pageBtn = e.target.closest('[data-page]');
+    if (pageBtn) {
+      stopPlay(); state.full = false; state.page = pageBtn.dataset.page;
+      state.step = -1; state.subStep = -1;
+      render(); if (typeof window !== 'undefined' && window.scrollTo) window.scrollTo(0, 0); return;
+    }
+    const subBtn = e.target.closest('[data-sub]');
+    if (subBtn) { stopPlay(); state.subId = subBtn.dataset.sub; state.subStep = -1; render(); return; }
+    const apBtn = e.target.closest('[data-apage]');
+    if (apBtn) { state.atlasPage = Number(apBtn.dataset.apage) || 0; render(); return; }
+    const spBtn = e.target.closest('[data-spoken]');
+    if (spBtn) { state.spokenIdx = Number(spBtn.dataset.spoken) || 0; render(); return; }
+    const spViewBtn = e.target.closest('[data-spview]');
+    if (spViewBtn) { state.spokenView = spViewBtn.dataset.spview; render(); return; }
+    const fTierEl = e.target.closest('[data-ftier]');
+    if (fTierEl && state.page === 'spoken') {
+      const c = liveSpoken[state.spokenIdx];
+      if (c) {
+        c.funnelTier = Number(fTierEl.dataset.ftier) || 0;
+        render();
+        showToast(`漏斗定位切换：L${c.funnelTier + 1}`);
+      }
+      return;
+    }
+    const wPtEl = e.target.closest('[data-wpt]');
+    if (wPtEl && state.page === 'spoken') {
+      const c = liveSpoken[state.spokenIdx];
+      if (c) {
+        c.wavePoint = wPtEl.dataset.wpt;
+        render();
+        showToast(`波浪点位切换：${c.wavePoint}`);
+      }
+      return;
+    }
+
+    const nodeEl = e.target.closest('[data-node]');
+    if (nodeEl) {
+      const nid = nodeEl.dataset.node;
+      state.drawerNodeId = nid;
+      state.drawerOpen = true;
+      if (state.page === 'pipeline') { stopPlay(); state.step = RAW.playSteps.findIndex(s => s.node === nid); render(); return; }
+      if (state.page === 'subchains') {
+        stopPlay(); const sc = RAW.subchains.find(s => s.id === state.subId) || RAW.subchains[0];
+        const idx = sc.nodes.indexOf(nid);
+        if (idx >= 0) state.subStep = idx;
+        render(); return;
+      }
+    }
+
+    const actBtn = e.target.closest('[data-act]');
+    if (!actBtn) return;
+    const act = actBtn.dataset.act;
+    if (act === 'toggle-drawer') { state.drawerOpen = !state.drawerOpen; render(); }
+    else if (act === 'pipe-play') togglePipePlay();
+    else if (act === 'pipe-prev') { stopPlay(); state.step = Math.max(-1, state.step - 1); if (state.step >= 0) state.drawerNodeId = RAW.playSteps[state.step].node; render(); }
+    else if (act === 'pipe-next') { stopPlay(); state.step = Math.min(RAW.playSteps.length - 1, state.step + 1); state.drawerNodeId = RAW.playSteps[state.step].node; render(); }
+    else if (act === 'pipe-reset') { stopPlay(); state.step = -1; render(); }
+    else if (act === 'pipe-full') { state.full = !state.full; render(); }
+    else if (act === 'sub-play') toggleSubPlay();
+    else if (act === 'sub-prev') { stopPlay(); state.subStep = Math.max(-1, state.subStep - 1); render(); }
+    else if (act === 'sub-next') {
+      stopPlay(); const sc = RAW.subchains.find(s => s.id === state.subId) || RAW.subchains[0];
+      state.subStep = Math.min(sc.nodes.length - 1, state.subStep + 1); render();
+    }
+    else if (act === 'sub-reset') { stopPlay(); state.subStep = -1; render(); }
+    else if (act === 'atlas-prev') { state.atlasPage = Math.max(0, state.atlasPage - 1); render(); }
+    else if (act === 'atlas-next') { state.atlasPage = Math.min((RAW.atlasPages || []).length - 1, state.atlasPage + 1); render(); }
+    else if (act === 'copy-spoken') {
+      const c = liveSpoken[state.spokenIdx];
+      copyText(c.fields.map(f => `【${f.label}】\n${f.text}`).join('\n\n'));
+    }
+    else if (act === 'reset-spoken') {
+      liveSpoken[state.spokenIdx] = JSON.parse(JSON.stringify(RAW.spokenCards[state.spokenIdx]));
+      render(); showToast('已恢复初始原稿');
+    }
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.target && e.target.isContentEditable) return;
+    if (state.page === 'principles') {
+      if (e.key === 'ArrowRight') { state.atlasPage = Math.min((RAW.atlasPages || []).length - 1, state.atlasPage + 1); render(); }
+      else if (e.key === 'ArrowLeft') { state.atlasPage = Math.max(0, state.atlasPage - 1); render(); }
+      return;
+    }
+    if (state.page !== 'pipeline') return;
+    if (e.key === 'Escape' && state.full) { state.full = false; render(); }
+    else if (e.key === 'ArrowRight') { stopPlay(); state.step = Math.min(RAW.playSteps.length - 1, state.step + 1); render(); }
+    else if (e.key === 'ArrowLeft') { stopPlay(); state.step = Math.max(-1, state.step - 1); render(); }
+    else if (e.key === ' ') { e.preventDefault(); togglePipePlay(); }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

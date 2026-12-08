@@ -1,48 +1,45 @@
-name: Verify and publish Jiyu V8
+name: Jiyu V10 Verify and Deploy Pages
 on:
   push:
     branches: [main]
   workflow_dispatch:
 permissions:
-  actions: read
   contents: read
   pages: write
   id-token: write
 concurrency:
-  group: jiyu-v8-pages
-  cancel-in-progress: false
+  group: pages
+  cancel-in-progress: true
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+  verify:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Check V8 regression and the real handoff fixture
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install dependencies
         run: |
-          python3 corpus_evals/eval_runner.py
-          python3 scripts/workbench_handoff.py archives/sp01/workbench-request.json --output /tmp/sp01-skill-result.json
-          cmp archives/sp01/skill-result.json /tmp/sp01-skill-result.json
-          python3 scripts/read_kb.py archives/asset-index.json > /dev/null
-      - name: Build both projections and public archives
-        run: node scripts/build-registry.mjs
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+      - name: Run V10 regression gates
+        run: python3 corpus_evals/eval_runner.py
+      - name: Verify deterministic release and SHA-256 manifest
+        run: python3 scripts/build_v10_release.py --check
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: _site
-      - name: Wait for the uploaded Pages artifact to become visible
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          endpoint="repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=github-pages"
-          for attempt in {1..9}; do
-            if [ "$(gh api "$endpoint" --jq 'any(.artifacts[]; .expired == false)')" = true ]; then
-              exit 0
-            fi
-            sleep 5
-          done
-          echo "Pages artifact was not visible after 45 seconds" >&2
-          exit 1
-      - uses: actions/deploy-pages@v4
-        id: deploy
+          path: docs
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: verify
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

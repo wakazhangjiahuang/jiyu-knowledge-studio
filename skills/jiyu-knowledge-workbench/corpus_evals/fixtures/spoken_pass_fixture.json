@@ -1,0 +1,79 @@
+{
+  "id": "v10-gate-fixture",
+  "title": "[TEST FIXTURE ONLY] V10 Gate 2",
+  "typeTag": "TEST ONLY",
+  "funnelTier": 2,
+  "wavePoint": "S",
+  "fields": [
+    {
+      "key": "f01",
+      "group": "g1",
+      "label": "01 目标受众",
+      "ref": "KU-TEST-01",
+      "text": "[TEST FIXTURE ONLY] 十字段测试占位内容 01。"
+    },
+    {
+      "key": "f02",
+      "group": "g1",
+      "label": "02 选题",
+      "ref": "KU-TEST-02",
+      "text": "[TEST FIXTURE ONLY] 十字段测试占位内容 02。"
+    },
+    {
+      "key": "f03",
+      "group": "g2",
+      "label": "03 内容切入点",
+      "ref": "KU-TEST-01..KU-TEST-09",
+      "text": "[TEST FIXTURE ONLY] 十字段测试占位内容 03。"
+    },
+    {
+      "key": "f04",
+      "group": "g2",
+      "label": "04 封面主标题",
+      "ref": "KU-TEST-01",
+      "text": "[TEST FIXTURE ONLY] 十字段测试占位内容 04。"
+    },
+    {
+      "key": "f05",
+      "group": "g2",
+      "label": "05 封面副标题",
+      "ref": "KU-TEST-02",
+      "text": "[TEST FIXTURE ONLY] 十字段测试占位内容 05。"
+    },
+    {
+      "key": "f06",
+      "group": "g2",
+      "label": "06 黄金开场",
+      "ref": "KU-TEST-03",
+      "text": "[TEST FIXTURE ONLY] 十字段测试占位内容 06。"
+    },
+    {
+      "key": "f07",
+      "group": "g2",
+      "label": "07 3–8 秒营销",
+      "ref": "KU-TEST-04",
+      "text": "[TEST FIXTURE ONLY] 十字段测试占位内容 07。"
+    },
+    {
+      "key": "f08",
+      "group": "g3",
+      "label": "08 正文",
+      "ref": "KU-TEST-01..KU-TEST-09",
+      "text": "[TEST FIXTURE ONLY] 十字段测试占位内容 08。"
+    },
+    {
+      "key": "f09",
+      "group": "g3",
+      "label": "09 Calling",
+      "ref": "CTA-01",
+      "text": "[TEST FIXTURE ONLY] 十字段测试占位内容 09。"
+    },
+    {
+      "key": "f10",
+      "group": "g3",
+      "label": "10 评论",
+      "ref": "KU-TEST-10",
+      "text": "[TEST FIXTURE ONLY] 十字段测试占位内容 10。"
+    }
+  ]
+}

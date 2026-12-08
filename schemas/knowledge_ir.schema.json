@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Jiyu Unified Knowledge IR",
+  "title": "Jiyu V10 Unified Knowledge IR",
   "type": "object",
   "required": [
     "topic",
@@ -9,7 +9,8 @@
   ],
   "properties": {
     "topic": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1
     },
     "content_type": {
       "type": "string",
@@ -34,7 +35,8 @@
         ],
         "properties": {
           "unit_id": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1
           },
           "layer": {
             "type": "string",
@@ -56,19 +58,64 @@
             "type": "boolean"
           },
           "text": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1
           },
           "source_id": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1
           },
           "based_on": {
             "type": "array",
+            "uniqueItems": true,
             "items": {
               "type": "string"
             }
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
           }
-        }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "layer": {
+                  "const": "L3"
+                }
+              },
+              "required": [
+                "layer"
+              ]
+            },
+            "then": {
+              "required": [
+                "based_on",
+                "confidence"
+              ],
+              "properties": {
+                "based_on": {
+                  "type": "array",
+                  "minItems": 2
+                },
+                "confidence": {
+                  "enum": [
+                    "high",
+                    "medium"
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "additionalProperties": false
       }
     }
-  }
+  },
+  "additionalProperties": false
 }

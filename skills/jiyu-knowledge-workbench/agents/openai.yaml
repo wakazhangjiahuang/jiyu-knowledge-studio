@@ -1,0 +1,4 @@
+interface:
+  display_name: 技域知识内容整理工作台 V10
+  short_description: 一手资料整理、知识建账、双投影与四门验收
+  default_prompt: 使用技域知识内容整理工作台 V10，按 V10.0 工程基线执行一手材料建账、L1/L2/L3 事实内核、单源双投影，并运行四道硬门与独立盲审。

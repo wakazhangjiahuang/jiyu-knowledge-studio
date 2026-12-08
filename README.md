@@ -1,33 +1,33 @@
-# 技域知识内容整理系统（jiyu-knowledge-studio · V8.0）
+# 技域知识内容整理系统 V10.0.1
 
-把多模态一手干货原件（文件、音视频、网页链接、对话）经唯一事实内核（Unified Knowledge IR）双投影编译为：
-1. **技域 V8 离线演示工作台 HTML**（10 套日常高频赛道全页同步换装 + PC / 平板 / 手机 9:16 竖排 / A4 竖版四画幅 + 动态明暗与信号光点播放）。
-2. **客户级口播十字段演示图板**（四层销售漏斗定位 + 账号流量波浪点位图 + 01–10 可编辑表双向实时同步）。
+**独立工作台：** https://wakazhangjiahuang.github.io/jiyu-knowledge-studio/  
+**V10 Skill 源码：** [skills/jiyu-knowledge-workbench/](skills/jiyu-knowledge-workbench/)（完整可安装 ZIP 随本轮交付）  
+**V10 私有插件：** 本轮已创建独立 ChatGPT 插件，安装入口由交付说明提供。
 
-## 独立网页工作台
-- 启用 GitHub Pages 后访问：`https://wakazhangjiahuang.github.io/jiyu-knowledge-studio/`（对应仓库内 `docs/index.html`）
+## 系统定位
+把多模态一手资料整理为唯一事实内核，再同源生成单文件离线 HTML 工作台与客户演示级口播十字段卡。
 
-## 五目录资产结构
-- `kernel/`：三模式入口与反误删清洗、L1/L2/L3 与覆盖率硬门、十字段与漏斗波浪规范、写审分离双门禁。
-- `schemas/`：`source_ledger`、`knowledge_ir`、`spoken_10fields` 三份 JSON Schema。
-- `templates/`：定稿 `jiyu_v8_workbench.html` 标准母版。
-- `scripts/`：4 个确定性门禁与编译脚本（`qa_coverage.py` / `check_spoken_binding.py` / `check_public_bytes.py` / `build_jiyu_v8_html.py`）。
-- `corpus_evals/`：真实金标样例（`SS27 婴童纺织调色板`）与一键回归自测 `eval_runner.py`。
+## 活动工程目录
+- `kernel/`：V10 工程规则、来源处理、知识分层、口播十字段和门禁标准。
+- `schemas/`：来源账本、Knowledge IR、十字段卡、HTML 载荷四份强契约。
+- `templates/`：唯一活动母版 `jiyu_v10_workbench.html`。
+- `scripts/`：V10 编译、四门校验、GitHub 清单读取和历史兼容脚本。
+- `corpus_evals/`：正向/负向测试夹具、V10 演示数据与隔离的 legacy 样例。
 
-## 一键回归自测
+## V10 主链
+n01 来源账本 → n02 多模态深读 → n03 L1/L2/L3 唯一事实内核 → n04 结构与图表建模 → n05 离线 HTML → n06 十字段双投影 → n07 四门硬验与独立盲审 → n08 GitHub Pages 与 SHA-256 清单。
+
+## 本次质量修订
+V10.0.1 修复 L2 比例门禁、Gate 4 全矩阵运行测试、S 波浪点位 Schema 一致性、V8 活动文件残留与演示数据真实性标注。详见 `assets/v10-release/release-notes-v10.0.1.md`。
+
+## 运行与验收
 ```bash
+pip install -r requirements.txt
 python3 corpus_evals/eval_runner.py
+python3 scripts/build_v10_release.py --check
 ```
 
-## 隔离红线
-本仓库为完全独立新建知识库，严禁修改 `zhiyan-marketing-workbench` 等任何历史参考仓库。
+## 真实性边界
+`corpus_evals/fixtures/` 是合成测试夹具；`corpus_evals/v10_sample_data.json` 是 UI 演示数据。当前发布包未附完整原始逐字稿和全部项目证据，因此演示内容不作为事实核验通过的真实案例。历史 `corpus_evals/legacy/` 与 `archives/sp01/` 仅供回溯，默认不进入 V10 执行链。
 
-## 本版入口与维护
-
-- [V8 工作台](https://wakazhangjiahuang.github.io/jiyu-knowledge-studio/workbench/) · [检索知识档案](https://wakazhangjiahuang.github.io/jiyu-knowledge-studio/workbench/library.html) · [工程指导书](https://wakazhangjiahuang.github.io/jiyu-knowledge-studio/assets/v8-release/engineering-guide-v8.html)
-- [本轮资料原件](https://wakazhangjiahuang.github.io/jiyu-knowledge-studio/workbench/library.html#id=JIYU-V8-RELEASE) · [sp01 档案与试跑](https://wakazhangjiahuang.github.io/jiyu-knowledge-studio/workbench/library.html#id=sp01) · [十字段编辑](https://wakazhangjiahuang.github.io/jiyu-knowledge-studio/workbench/#spoken-sp01)
-- [知识库清单](KB-MANIFEST.json) · [MCP 接入说明](mcp/README.md) · [已接好知识库的 V8 Skill ZIP](https://wakazhangjiahuang.github.io/jiyu-knowledge-studio/assets/v8-release/jiyu-v8-skill-connected.zip)。V8 安装名称为 `jiyu-knowledge-studio-v8`，区分原包同名的工作台生成技能，上传原包保存在工程档案中。
-
-修改原始规则、模板、公开档案或数据后，从本仓库根目录执行 `python3 scripts/build_v8_site.py --refresh`，重建 `docs/index.html`、Skill 的离线副本和公开清单。`node scripts/build-registry.mjs` 复核提交内容并生成 `_site`。其中 `knowledge.json` 管理档案层级，`archives/asset-index.json` 管理 MCP 档案路径，两者修改时沿用既有资产 ID。已有真实源文件记录在相应档案，尚未取得的一手原件和语义复审保留待核。
-
-浏览器十字段编辑以当前电脑上的草稿保存，Markdown 与交接 JSON 使用同一编辑状态。工作台侧负责演示、编辑与交接，多模态原件阅读及事实整理由 V8 Skill 执行。MCP 为可离线的本地 stdio 服务，可按需读 GitHub 公开清单。
+公开仓库只保存获准公开、完成脱敏的资产；客户私密原件、访问令牌、密钥不得进入仓库。

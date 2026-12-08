@@ -1,0 +1,91 @@
+{
+  "topic": "[TEST FIXTURE ONLY] V10 deterministic gate test",
+  "content_type": "general",
+  "units": [
+    {
+      "unit_id": "KU-TEST-01",
+      "layer": "L1",
+      "grade": "A",
+      "included": true,
+      "text": "[TEST FIXTURE ONLY] 原始命题占位 01，仅用于测试 Schema 与覆盖率门禁。",
+      "source_id": "SRC-TEST-ONLY"
+    },
+    {
+      "unit_id": "KU-TEST-02",
+      "layer": "L1",
+      "grade": "A",
+      "included": true,
+      "text": "[TEST FIXTURE ONLY] 原始命题占位 02，仅用于测试 Schema 与覆盖率门禁。",
+      "source_id": "SRC-TEST-ONLY"
+    },
+    {
+      "unit_id": "KU-TEST-03",
+      "layer": "L1",
+      "grade": "A",
+      "included": true,
+      "text": "[TEST FIXTURE ONLY] 原始命题占位 03，仅用于测试 Schema 与覆盖率门禁。",
+      "source_id": "SRC-TEST-ONLY"
+    },
+    {
+      "unit_id": "KU-TEST-04",
+      "layer": "L1",
+      "grade": "A",
+      "included": true,
+      "text": "[TEST FIXTURE ONLY] 原始命题占位 04，仅用于测试 Schema 与覆盖率门禁。",
+      "source_id": "SRC-TEST-ONLY"
+    },
+    {
+      "unit_id": "KU-TEST-05",
+      "layer": "L1",
+      "grade": "A",
+      "included": true,
+      "text": "[TEST FIXTURE ONLY] 原始命题占位 05，仅用于测试 Schema 与覆盖率门禁。",
+      "source_id": "SRC-TEST-ONLY"
+    },
+    {
+      "unit_id": "KU-TEST-06",
+      "layer": "L1",
+      "grade": "A",
+      "included": true,
+      "text": "[TEST FIXTURE ONLY] 原始命题占位 06，仅用于测试 Schema 与覆盖率门禁。",
+      "source_id": "SRC-TEST-ONLY"
+    },
+    {
+      "unit_id": "KU-TEST-07",
+      "layer": "L2",
+      "grade": "B",
+      "included": true,
+      "text": "[TEST FIXTURE ONLY] 归纳命题占位 07，仅用于测试 L2 比例门禁。",
+      "source_id": "SRC-TEST-ONLY"
+    },
+    {
+      "unit_id": "KU-TEST-08",
+      "layer": "L2",
+      "grade": "B",
+      "included": true,
+      "text": "[TEST FIXTURE ONLY] 归纳命题占位 08，仅用于测试 L2 比例门禁。",
+      "source_id": "SRC-TEST-ONLY"
+    },
+    {
+      "unit_id": "KU-TEST-09",
+      "layer": "L2",
+      "grade": "B",
+      "included": true,
+      "text": "[TEST FIXTURE ONLY] 归纳命题占位 09，仅用于测试 L2 比例门禁。",
+      "source_id": "SRC-TEST-ONLY"
+    },
+    {
+      "unit_id": "KU-TEST-10",
+      "layer": "L3",
+      "grade": "C",
+      "included": true,
+      "text": "[TEST FIXTURE ONLY] 受约束推导占位 10，基于两条测试命题进行逻辑推演。",
+      "source_id": "SRC-TEST-ONLY",
+      "based_on": [
+        "KU-TEST-01",
+        "KU-TEST-07"
+      ],
+      "confidence": "high"
+    }
+  ]
+}
