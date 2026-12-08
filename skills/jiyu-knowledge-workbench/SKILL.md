@@ -11,7 +11,7 @@ description: 技域知识内容整理系统 V10：一手材料建账、L1/L2/L3 
 - 投影 A：单文件、离线可运行的 V10 HTML 工作台；
 - 投影 B：客户演示级口播十字段卡（01–10）。
 
-**V10.0 工程落地指导书是系统基线。** 本 Skill 包含 V10.5 已实现的第五个波浪点位 `S`（搜索长尾回访）；该扩展必须在数据、Schema、工作台和门禁中保持一致。
+**V10.0 工程落地指导书是系统基线。** 本版本包含第五个波浪点位 `S`（搜索长尾回访）；该扩展必须在数据、Schema、工作台和门禁中保持一致。
 
 ## 四条硬红线
 1. 只输出符合 `schemas/jiyu_data.schema.json` 的 `data.json`，再用 V10 HTML 母版和编译器生成页面；不手写 HTML、不修改母版 JS。
@@ -54,7 +54,7 @@ python3 scripts/check_spoken_binding.py path/to/spoken_card.json path/to/knowled
 python3 scripts/build_jiyu_v10_html.py templates/jiyu_v10_workbench.html path/to/data.json path/to/output.html
 python3 corpus_evals/eval_runner.py
 ```
-离线读取 Skill 内置资产时使用 `--offline`。`read_kb.py` 会校验 SHA-256；不得绕过公开清单或把 legacy 文件当作默认知识源。
+离线读取 Skill 内置资产时使用 `--offline`。`read_kb.py` 会校验 SHA-256；不得绕过公开清单或把自动化测试夹具当作事实来源。
 
 ## 四道门禁
 1. Gate 1：覆盖率、L1/L2/L3 比例、L3 引用与置信度。
@@ -64,5 +64,5 @@ python3 corpus_evals/eval_runner.py
 
 脚本 PASS 不等于事实正确。必须另做独立盲审，核对来源原件、数字单位、适用条件、失败边界、营销钩子兑现和图表数据来源。
 
-## 旧版隔离
-`corpus_evals/legacy/` 与 GitHub 的 V8 归档仅用于历史回溯。未取得原始来源、未通过 V10 比例门槛或未完成独立盲审的旧档案，不得作为 V10 金标、事实源或新项目默认上下文。
+## 测试与事实源隔离
+`corpus_evals/fixtures/` 中的文件均为合成自动化测试夹具，只用于验证门禁行为，不得作为事实来源、客户案例或正向金标。正式任务只使用本轮用户提供且通过来源账本核验的材料，以及公开清单中标记为 active 的 V10.0.1 资产。未列入 Manifest 的文件不得被自动纳入知识检索。

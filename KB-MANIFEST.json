@@ -6,12 +6,7 @@
   "assets": [
     {
       "path": "archives/asset-index.json",
-      "sha256": "66765f641892a5de9ddb3bba60982c1b17917fbfd0c3c6746aab1bddfcc256e0",
-      "status": "active"
-    },
-    {
-      "path": "corpus_evals/README.md",
-      "sha256": "a6320b9ee5503db095e3d43a342aa3dc3fba11df0a99471c68d26e35448702f3",
+      "sha256": "ce4e69d317690f264ab2ad0de41e478e8bf937d30ad951af3a0ffd849369110d",
       "status": "active"
     },
     {
@@ -21,12 +16,17 @@
     },
     {
       "path": "corpus_evals/eval_runner.py",
-      "sha256": "91cebba3c016aba473a039ba81ceda164d7729e03a2a5dcba94c22f65dff3601",
+      "sha256": "b0737cc632d45d129fc59b70d0ec2cf75552dee02d4626573a58caedd537bcf3",
       "status": "active"
     },
     {
       "path": "corpus_evals/fixtures/qa_pass_fixture.json",
       "sha256": "f303c13346ea703fee9b17b210cc76da72406445acaafddb77379452f19306db",
+      "status": "test_fixture"
+    },
+    {
+      "path": "corpus_evals/fixtures/qa_ratio_invalid_fixture.json",
+      "sha256": "16358a1ec975ad85ac5770045a15385a7ef3e294062471734907e380136e8c4b",
       "status": "test_fixture"
     },
     {
@@ -40,13 +40,18 @@
       "status": "test_fixture"
     },
     {
+      "path": "corpus_evals/README.md",
+      "sha256": "d9b0d989718b77d8a93aa112e1b9e9e8af07a1ec8463e1b3e217929847a10cd5",
+      "status": "active"
+    },
+    {
       "path": "corpus_evals/v10_sample_data.json",
-      "sha256": "cb19db2b9fb0d339e9e635e3189bcd04ee43b673728588e20efa7c796310b00e",
+      "sha256": "8fe732bfa4509b8ab39c7259df99dfe3948fab8e62b8abc07c66d2ced813d5e4",
       "status": "demo"
     },
     {
       "path": "kernel/00_v10_engineering_baseline.md",
-      "sha256": "0b998c4d55f4b790214a3286a7adafa21dcba99c5e892d09a45618df11d0f095",
+      "sha256": "fcf8b0fe361f4b0db8ed7fe5ed60fb2e37fa564e8e4491bc094e111c3a80af3c",
       "status": "active"
     },
     {
@@ -56,7 +61,7 @@
     },
     {
       "path": "kernel/02_knowledge_ir_l1l2l3.md",
-      "sha256": "472dc554854e78c0a14c6a3f9af50db4a5a18abaa45ecc85560ae6a29d39a556",
+      "sha256": "cf7ce950a4bfeb7370de924fe676f45cbcf3cbf6843730bd1784c44dd3ef5339",
       "status": "active"
     },
     {

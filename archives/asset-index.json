@@ -29,15 +29,6 @@
       "status": "active",
       "archive": "kernel/00_v10_engineering_baseline.md",
       "source_id": "V10-ENGINEERING-GUIDE"
-    },
-    {
-      "id": "sp01",
-      "title": "SS27 历史样例（V8 legacy）",
-      "status": "legacy",
-      "archive": "archives/sp01/",
-      "source_id": "SS27-LEGACY",
-      "source_status": "BLOCKED",
-      "warning": "原始资料缺失、L2 比例 16.7%、独立盲审待完成；不可作为 V10 金标。"
     }
   ]
 }

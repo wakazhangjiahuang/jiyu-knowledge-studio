@@ -1,12 +1,14 @@
-# 技域 V10 MCP（只读）
+# 技域知识内容整理系统 V10.0.1 MCP
 
-版本 10.0.1。默认从本地 KB-MANIFEST.json 读取并核对 SHA-256；加 --online 时读取 GitHub Raw main 分支并核验。
+只读 MCP 服务通过 JSON-RPC 2.0 stdio 提供三个工具：
 
-```bash
-python3 mcp/server.py
-python3 mcp/server.py --online
-```
+- `search_assets(query)`：检索 V10.0.1 公开资产索引。
+- `get_asset(asset_id)`：读取 V10 活动资产元数据与工作台链接。
+- `get_v10_contract(confirm)`：返回 V10.0 工程基线、目录、四门与工作台入口。
 
-工具：search_assets(query)、get_asset(asset_id)、get_v10_contract(confirm)、validate_spoken_handoff(payload)。最后一个仅为历史 sp01 兼容入口，因原始来源与盲审缺失而返回 BLOCKED。
+## 连接与验证
+- 默认启动读取仓库本地 `KB-MANIFEST.json`，用于离线连接。
+- 使用 `python3 mcp/server.py --online` 时，从 GitHub Raw 读取公开 Manifest 与资产，并逐项校验 SHA-256。
+- `scripts/test_mcp_server.py` 会分别验证本地与在线传输、工具清单和资产检索。
 
-MCP 只读，不提供写仓库或读取客户私密原件的工具。V8 归档不进入默认 V10 执行路径。
+MCP 仅提供只读资产访问，不写入仓库、不读取客户私密原件。测试夹具不属于事实源。

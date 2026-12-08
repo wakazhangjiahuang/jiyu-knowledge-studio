@@ -1,0 +1,59 @@
+{
+  "topic": "[TEST FIXTURE ONLY] synthetic L2 ratio rejection",
+  "content_type": "general",
+  "units": [
+    {
+      "unit_id": "NEG-01",
+      "layer": "L1",
+      "grade": "A",
+      "included": true,
+      "text": "[TEST ONLY] 原始命题占位 01。",
+      "source_id": "SRC-TEST-ONLY"
+    },
+    {
+      "unit_id": "NEG-02",
+      "layer": "L1",
+      "grade": "A",
+      "included": true,
+      "text": "[TEST ONLY] 原始命题占位 02。",
+      "source_id": "SRC-TEST-ONLY"
+    },
+    {
+      "unit_id": "NEG-03",
+      "layer": "L1",
+      "grade": "A",
+      "included": true,
+      "text": "[TEST ONLY] 原始命题占位 03。",
+      "source_id": "SRC-TEST-ONLY"
+    },
+    {
+      "unit_id": "NEG-04",
+      "layer": "L1",
+      "grade": "A",
+      "included": true,
+      "text": "[TEST ONLY] 原始命题占位 04。",
+      "source_id": "SRC-TEST-ONLY"
+    },
+    {
+      "unit_id": "NEG-05",
+      "layer": "L2",
+      "grade": "B",
+      "included": true,
+      "text": "[TEST ONLY] 系统归纳占位 05。",
+      "source_id": "SRC-TEST-ONLY"
+    },
+    {
+      "unit_id": "NEG-06",
+      "layer": "L3",
+      "grade": "C",
+      "included": true,
+      "text": "[TEST ONLY] 受约束推导占位 06。",
+      "source_id": "SRC-TEST-ONLY",
+      "based_on": [
+        "NEG-01",
+        "NEG-05"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

@@ -16,4 +16,4 @@ python3 corpus_evals/eval_runner.py
 通过后，再用 `START_PROMPT.txt` 启动具体任务。
 
 ## 说明
-`corpus_evals/fixtures/` 是明确标记的自动化测试夹具，不是真实案例。`corpus_evals/legacy/` 是旧样例隔离区，不进入默认 V10 工作流。演示 HTML 的示例内容与图表数值也明确标记为演示/待核，不得作为实测证据。
+`corpus_evals/fixtures/` 全部为合成自动化测试夹具，不是真实案例或事实来源。演示 HTML 的示例内容与图表数值均标记为演示占位，不得作为实测证据。
