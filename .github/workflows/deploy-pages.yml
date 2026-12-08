@@ -29,6 +29,15 @@ jobs:
         run: python3 corpus_evals/eval_runner.py
       - name: Verify V10 Skill offline and GitHub online sources
         run: python3 scripts/verify_skill_bundle.py
+      - name: Package V10.0.1 Skill archive
+        run: python3 scripts/package_skill.py
+      - name: Upload V10.0.1 Skill archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: jiyu-knowledge-workbench-v10.0.1
+          path: dist/jiyu-knowledge-workbench-v10.0.1.zip
+          if-no-files-found: error
+          retention-days: 30
       - name: Verify MCP offline and online transport
         run: python3 scripts/test_mcp_server.py
       - name: Verify deterministic release and SHA-256 manifest
