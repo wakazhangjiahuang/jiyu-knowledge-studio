@@ -6,7 +6,7 @@
   "assets": [
     {
       "path": "archives/asset-index.json",
-      "sha256": "ce4e69d317690f264ab2ad0de41e478e8bf937d30ad951af3a0ffd849369110d",
+      "sha256": "9e5212f7192b447e51f4022aead157ab2b106938ab9f53b8179de0bb2dbe06fc",
       "status": "active"
     },
     {
@@ -16,7 +16,7 @@
     },
     {
       "path": "corpus_evals/eval_runner.py",
-      "sha256": "b0737cc632d45d129fc59b70d0ec2cf75552dee02d4626573a58caedd537bcf3",
+      "sha256": "d0d8d024d2f2334817ba458c467b75cf1346981dcec59cef4b97e07d7ab7f720",
       "status": "active"
     },
     {
@@ -26,7 +26,7 @@
     },
     {
       "path": "corpus_evals/fixtures/qa_ratio_invalid_fixture.json",
-      "sha256": "16358a1ec975ad85ac5770045a15385a7ef3e294062471734907e380136e8c4b",
+      "sha256": "1cb5a81dbb146bd900fdaca4a341a8ec36ff362ebcd6aac5a71cf226cfb4f8ed",
       "status": "test_fixture"
     },
     {
@@ -41,17 +41,17 @@
     },
     {
       "path": "corpus_evals/README.md",
-      "sha256": "d9b0d989718b77d8a93aa112e1b9e9e8af07a1ec8463e1b3e217929847a10cd5",
+      "sha256": "0e488f3fa3265ece3254fe778c18fa4ffda7b429898a44cc2b5add3ce2890266",
       "status": "active"
     },
     {
       "path": "corpus_evals/v10_sample_data.json",
-      "sha256": "8fe732bfa4509b8ab39c7259df99dfe3948fab8e62b8abc07c66d2ced813d5e4",
+      "sha256": "50e33d714e928cfb15fb9771b236ed9c1d26e8837cae1b6825356d8b89e57f72",
       "status": "demo"
     },
     {
       "path": "kernel/00_v10_engineering_baseline.md",
-      "sha256": "fcf8b0fe361f4b0db8ed7fe5ed60fb2e37fa564e8e4491bc094e111c3a80af3c",
+      "sha256": "9616ef55642b6a80e4f38c55d16a55dfa95aaa5ff8c7fb5595e1121a8923a0d5",
       "status": "active"
     },
     {
@@ -61,7 +61,7 @@
     },
     {
       "path": "kernel/02_knowledge_ir_l1l2l3.md",
-      "sha256": "cf7ce950a4bfeb7370de924fe676f45cbcf3cbf6843730bd1784c44dd3ef5339",
+      "sha256": "3a6f7b9fc4d5cac7fb5aea919fe43f55df47c8b582691ab7750391cede401bfa",
       "status": "active"
     },
     {
